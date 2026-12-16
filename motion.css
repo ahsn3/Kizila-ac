@@ -1,0 +1,426 @@
+/* ==========================================================================
+   Kızılağaç İnşaat — motion layer
+   Scroll-triggered reveals, hero intro, marquee, cursor, page transitions.
+   Everything is GPU-friendly (transform / opacity / clip-path only).
+   ========================================================================== */
+
+:root {
+  --m-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --m-red: #a62626;
+  --m-ink: #111111;
+  --m-dur: 1s;
+}
+
+/* Only hide things when JS + motion are actually running */
+html.m-on [data-m] {
+  will-change: transform, opacity;
+}
+
+/* ---------- Generic fade-up ---------- */
+html.m-on [data-m="up"] {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0);
+  transition: opacity var(--m-dur) var(--m-ease), transform var(--m-dur) var(--m-ease);
+  transition-delay: var(--m-delay, 0s);
+}
+
+/* ---------- Scale-in (cards) ---------- */
+html.m-on [data-m="card"] {
+  opacity: 0;
+  transform: translate3d(0, 70px, 0) scale(0.94);
+  transition: opacity 1.1s var(--m-ease), transform 1.1s var(--m-ease);
+  transition-delay: var(--m-delay, 0s);
+}
+
+/* ---------- Slide from side ---------- */
+html.m-on [data-m="left"] {
+  opacity: 0;
+  transform: translate3d(-60px, 0, 0);
+  transition: opacity var(--m-dur) var(--m-ease), transform var(--m-dur) var(--m-ease);
+  transition-delay: var(--m-delay, 0s);
+}
+
+/* ---------- Image curtain reveal ---------- */
+html.m-on [data-m="img"] {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.18);
+  transition: clip-path 1.3s var(--m-ease-in-out), transform 1.8s var(--m-ease);
+  transition-delay: var(--m-delay, 0s);
+}
+
+/* ---------- Word-by-word masked headline ---------- */
+.m-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.m-word > span {
+  display: inline-block;
+  transform: translate3d(0, 110%, 0) rotate(4deg);
+  transform-origin: left bottom;
+  transition: transform 1s var(--m-ease);
+  transition-delay: calc(var(--m-delay, 0s) + var(--i, 0) * 0.06s);
+}
+html:not(.m-on) .m-word > span {
+  transform: none;
+}
+
+/* ---------- Visible state ---------- */
+html.m-on [data-m].m-in {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+html.m-on [data-m].m-in .m-word > span,
+html.m-on .m-in > .m-word > span {
+  transform: none;
+}
+
+/* ==========================================================================
+   Scroll progress bar
+   ========================================================================== */
+.m-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 100000;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--m-red), #e05a3a);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* ==========================================================================
+   Page transition curtain
+   ========================================================================== */
+.m-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  pointer-events: none;
+  background: var(--m-ink);
+  transform: translate3d(0, 100%, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.m-curtain::after {
+  content: "";
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--m-red);
+  opacity: 0;
+  animation: m-spin 0.8s linear infinite;
+  transition: opacity 0.3s ease 0.35s;
+}
+.m-curtain.is-leaving {
+  pointer-events: all;
+  transform: none;
+  transition: transform 0.55s var(--m-ease-in-out);
+}
+.m-curtain.is-leaving::after {
+  opacity: 1;
+}
+@keyframes m-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Intro wipe that plays once when a page opens */
+.m-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100002;
+  pointer-events: none;
+  background: var(--m-ink);
+  transform-origin: 50% 0;
+  animation: m-intro-out 0.9s var(--m-ease-in-out) 0.1s forwards;
+}
+@keyframes m-intro-out {
+  to { transform: translate3d(0, -100%, 0); }
+}
+
+/* ==========================================================================
+   Home hero: Ken Burns + word intro + scroll parallax
+   ========================================================================== */
+body.home sr7-module {
+  overflow: hidden;
+}
+body.home sr7-slide.sr7-static-active sr7-bg {
+  animation: m-kenburns 14s ease-out both;
+}
+@keyframes m-kenburns {
+  from { transform: scale(1.14); }
+  to   { transform: scale(1); }
+}
+
+body.home sr7-slide .m-word > span {
+  transition-duration: 1.1s;
+  transition-delay: calc(0.35s + var(--i, 0) * 0.08s);
+}
+html.m-on.kiz-ready body.home sr7-slide.sr7-static-active .m-word > span {
+  transform: none;
+}
+
+/* sub-text words come in faster, right after the headline */
+body.home #SR7_1_1-3-3 .m-word > span {
+  transition-duration: 0.9s;
+  transition-delay: calc(0.75s + var(--i, 0) * 0.018s);
+}
+
+/* buttons rise out of a mask after the text */
+html.m-on body.home .kiz-hero-actions > a {
+  clip-path: inset(0 0 100% 0 round 999px);
+  translate: 0 24px;
+  transition: clip-path 0.9s var(--m-ease) 1.15s, translate 0.9s var(--m-ease) 1.15s,
+    background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+html.m-on body.home .kiz-hero-actions > a + a {
+  transition-delay: 1.27s, 1.27s, 0s, 0s, 0s, 0s;
+}
+html.m-on.kiz-ready body.home .kiz-hero-actions > a {
+  clip-path: inset(0 0 0 0 round 999px);
+  translate: 0 0;
+}
+
+/* Parallax driven by --m-hero (0 → 1 as the hero scrolls away) */
+body.home sr7-content {
+  transform: translate3d(0, calc(var(--m-hero, 0) * 22%), 0);
+}
+.m-hero-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+  background: #0b0b0c;
+  opacity: calc(var(--m-hero, 0) * 0.75);
+}
+
+/* Scroll cue */
+.m-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 70px;
+  z-index: 12;
+  width: 26px;
+  height: 42px;
+  margin-left: -13px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 14px;
+  pointer-events: none;
+  opacity: calc(1 - var(--m-hero, 0) * 4);
+}
+.m-scroll-cue::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: #fff;
+  animation: m-cue 1.8s var(--m-ease) infinite;
+}
+@keyframes m-cue {
+  0%   { transform: translateY(0); opacity: 0; }
+  30%  { opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+
+/* ==========================================================================
+   Marquee band (velocity-reactive)
+   ========================================================================== */
+.m-marquee {
+  position: relative;
+  overflow: hidden;
+  background: var(--m-ink);
+  color: #fff;
+  padding: clamp(18px, 3vw, 34px) 0;
+  white-space: nowrap;
+  user-select: none;
+  contain: content;
+}
+.m-marquee__track {
+  display: inline-flex;
+  will-change: transform;
+}
+.m-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  padding-right: clamp(20px, 3vw, 44px);
+  font-family: Poppins, sans-serif;
+  font-weight: 700;
+  font-size: clamp(30px, 6vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.m-marquee__item:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+}
+.m-marquee__dot {
+  width: 0.32em;
+  height: 0.32em;
+  border-radius: 50%;
+  background: var(--m-red);
+  flex: none;
+}
+
+/* ==========================================================================
+   Injected section intros (home)
+   ========================================================================== */
+.m-section-intro {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(56px, 9vw, 120px) 20px clamp(24px, 4vw, 48px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.m-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--m-red);
+  margin-bottom: 14px;
+}
+.m-eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 2px;
+  background: currentColor;
+}
+.m-section-intro h2 {
+  margin: 0;
+  font-family: Poppins, sans-serif;
+  font-size: clamp(36px, 6vw, 80px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--m-ink);
+}
+.m-section-intro p {
+  max-width: 420px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #555;
+}
+
+/* ==========================================================================
+   Cards: hover polish
+   ========================================================================== */
+.e-loop-item .loop-card {
+  overflow: hidden;
+  border-radius: 14px;
+}
+.e-loop-item img {
+  transition: transform 1.1s var(--m-ease), filter 0.6s ease !important;
+}
+@media (hover: hover) {
+  .e-loop-item:hover img {
+    transform: scale(1.08) !important;
+    filter: saturate(1.1);
+  }
+}
+
+/* Magnetic buttons */
+.m-magnet {
+  transition: transform 0.5s var(--m-ease);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Custom cursor (desktop with fine pointer only)
+   ========================================================================== */
+.m-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100003;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--m-red);
+  pointer-events: none;
+  mix-blend-mode: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font: 600 12px/1 "Golos Text", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: width 0.35s var(--m-ease), height 0.35s var(--m-ease), margin 0.35s var(--m-ease),
+    background-color 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+.m-cursor span {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.m-cursor.is-visible { opacity: 1; }
+.m-cursor.is-link {
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  background: rgba(166, 38, 38, 0.18);
+}
+.m-cursor.is-view {
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
+  background: var(--m-red);
+}
+.m-cursor.is-view span { opacity: 1; }
+
+/* ==========================================================================
+   Reduced motion: show everything, no movement
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html.m-on [data-m],
+  html.m-on [data-m] .m-word > span,
+  .m-word > span {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+  .m-intro,
+  .m-cursor,
+  .m-scroll-cue {
+    display: none !important;
+  }
+  body.home sr7-slide sr7-bg {
+    animation: none !important;
+  }
+}
+
+/* Services intro sits inside the grey services panel */
+.m-has-intro {
+  margin-top: 0 !important;
+}
+.m-section-intro--inside {
+  padding: 0 0 clamp(28px, 4vw, 48px);
+  max-width: none;
+}
+.m-has-intro > .e-con-inner {
+  flex-direction: column !important;
+}
