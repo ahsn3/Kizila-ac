@@ -212,10 +212,6 @@
       start();
     }
 
-    if (finePointer) {
-      vp.addEventListener('mouseenter', function () { hovering = true; target = 0; });
-      vp.addEventListener('mouseleave', function () { hovering = false; if (!dragging) target = auto; });
-    }
     vp.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       dragging = true; moved = 0; flick = 0;
@@ -256,6 +252,43 @@
     window.addEventListener('resize', measure);
     track.querySelectorAll('img').forEach(function (im) { im.addEventListener('load', measure); });
     measure();
+  }
+
+  /* ---------- Services switcher: auto-cycles, hover / tap to choose ---------- */
+  var svc = document.querySelector('.svc');
+  if (svc) {
+    var sItems = svc.querySelectorAll('.svc__item');
+    var sImgs = svc.querySelectorAll('.svc__img');
+    var sIdx = 0, sTimer = 0, sSeen = false, sHold = false;
+    var SMS = 5000;
+    var sAct = function (i) {
+      if (i === sIdx) return;
+      sItems[sIdx].classList.remove('is-on');
+      sImgs[sIdx].classList.remove('is-on');
+      sItems[sIdx].querySelector('.svc__btn').setAttribute('aria-expanded', 'false');
+      sIdx = (i + sItems.length) % sItems.length;
+      sItems[sIdx].classList.add('is-on');
+      sImgs[sIdx].classList.add('is-on');
+      sItems[sIdx].querySelector('.svc__btn').setAttribute('aria-expanded', 'true');
+    };
+    var sRun = function () {
+      clearTimeout(sTimer);
+      var on = sSeen && !sHold && !reduce;
+      svc.classList.toggle('is-auto', on);
+      if (on) sTimer = setTimeout(function () { sAct(sIdx + 1); sRun(); }, SMS);
+    };
+    sItems.forEach(function (it, i) {
+      var btn = it.querySelector('.svc__btn');
+      btn.addEventListener('click', function () { sAct(i); sHold = true; sRun(); });
+      if (finePointer) it.addEventListener('mouseenter', function () { sAct(i); });
+    });
+    if (finePointer) {
+      svc.addEventListener('mouseenter', function () { sHold = true; sRun(); });
+      svc.addEventListener('mouseleave', function () { sHold = false; sRun(); });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { sSeen = en[0].isIntersecting; sRun(); }, { threshold: 0.35 }).observe(svc);
+    }
   }
 
   /* ---------- Marquee speeds up while you scroll ---------- */
@@ -345,19 +378,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   frame();
-
-  /* ---------- Magnetic buttons (mouse only) ---------- */
-  if (finePointer && !reduce) {
-    document.querySelectorAll('.btn').forEach(function (b) {
-      b.addEventListener('pointermove', function (e) {
-        var r = b.getBoundingClientRect();
-        var mx = (e.clientX - r.left - r.width / 2) * 0.18;
-        var my = (e.clientY - r.top - r.height / 2) * 0.3;
-        b.style.transform = 'translate(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px)';
-      });
-      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
-    });
-  }
 
   /* ---------- Project filter ---------- */
   var chips = document.querySelectorAll('.chip[data-f]');

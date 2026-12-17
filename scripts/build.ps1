@@ -281,22 +281,28 @@ foreach ($lang in $langs) {
   $wcards = ''
   $fp = @($site.projects | Where-Object { $_.featured })[0]
   foreach ($g in (Groups $fp)) {
-    $gp = GroupPhotos $fp $g
+    $gp = @(GroupPhotos $fp $g)
     $pick = $gp[0]
     $wcards += '<a class="wcard" href="' + (ProjUrl $fp $lang) + '#' + $g + '"><div class="wcard__img">' + (Img "p-$($fp.slug)-$pick" (GroupName $g $lang) '(max-width: 900px) 78vw, 34vw') +
-      '<span class="wcard__tag">' + (Enc $fp.$lang.title) + '</span></div><div class="wcard__foot"><h3 class="wcard__title">' + (Enc (GroupName $g $lang)) + '</h3><span class="wcard__meta">' + $gp.Count + ' ' + (Enc $u.photos) + '</span></div></a>'
+      '</div><div class="wcard__foot"><h3 class="wcard__title">' + (Enc (GroupName $g $lang)) + '</h3><span class="wcard__meta">' + $gp.Count + ' ' + (Enc $u.photos) + '</span></div></a>'
   }
   $wcards = $wcards -replace 'loading="lazy"', 'loading="eager" fetchpriority="low"'
   $wcardsDup = ($wcards -replace '<a class="wcard" ', '<a class="wcard" aria-hidden="true" tabindex="-1" ')
-  $workSub = '<p class="lead" style="margin-bottom:22px">' + (Enc $fp.$lang.title) + ' &middot; ' + (Enc $fp.$lang.scope) + '</p>'
+  $workSub = ''
 
-  $scards = ''
+  # Services switcher: pick a service, the photo swaps (one screen tall)
+  $svcImgs = ''
+  $svcItems = ''
   $n = 0
   foreach ($s in $site.services) {
-    $scards += '<a class="scard" href="' + (SvcUrl $s $lang) + '" style="--i:' + $n + '"><div class="scard__img">' + (Img "s-$($s.key)" $s.$lang.title '(max-width: 900px) 100vw, 50vw') + '</div>' +
-      '<div class="scard__body"><span class="scard__num">0' + ($n + 1) + ' / 0' + $site.services.Count + '</span><h3 class="h3 scard__title">' + (Enc $s.$lang.title) + '</h3><p>' + (Enc $s.$lang.short) + '</p><span class="link-arrow">' + (Enc $u.discover) + $icons.right + '</span></div></a>'
+    $on = if ($n -eq 0) { ' is-on' } else { '' }
+    $svcImgs += '<div class="svc__img' + $on + '">' + (Img "s-$($s.key)" $s.$lang.title '(max-width: 900px) 100vw, 50vw') + '</div>'
+    $svcItems += '<li class="svc__item' + $on + '"><button class="svc__btn" type="button" aria-expanded="' + $(if ($n -eq 0) { 'true' } else { 'false' }) + '">' +
+      '<span class="svc__num">0' + ($n + 1) + '</span><span class="svc__title">' + (Enc $s.$lang.title) + '</span><span class="svc__plus" aria-hidden="true"></span></button>' +
+      '<div class="svc__body"><div><p>' + (Enc $s.$lang.short) + '</p><a class="link-arrow" href="' + (SvcUrl $s $lang) + '">' + (Enc $u.discover) + $icons.right + '</a></div></div><span class="svc__bar"></span></li>'
     $n++
   }
+  $scards = '<div class="svc" data-r><div class="svc__media">' + $svcImgs + '</div><ol class="svc__list">' + $svcItems + '</ol></div>'
 
   $steps = ''
   $n = 0
@@ -349,7 +355,7 @@ foreach ($lang in $langs) {
       <div><div class="eyebrow" data-r>$(Enc $u.servicesLabel)</div><h2 class="h2" data-r>$(Enc $u.servicesTitle)</h2></div>
       <p class="lead" data-r>$(Enc $u.servicesIntro)</p>
     </div>
-    <div class="stack">$scards</div>
+    $scards
   </div>
 </section>
 <section class="section section--paper">
@@ -387,15 +393,9 @@ $(CtaBlock $u)
     if (($i % 7) -eq 0) { $grid += PhotoTile $fp $ph $lang $i -Wide } else { $grid += PhotoTile $fp $ph $lang $i }
     $i++
   }
-  $metaLine = $fp.photos.Count.ToString() + ' ' + $u.photos + ' &middot; ' + $groups.Count + ' ' + $u.spaces
-  $feat = '<section class="section tight-top" style="padding-top:clamp(56px,7vw,100px)"><div class="wrap"><a class="feat" href="' + (ProjUrl $fp $lang) + '" data-r="img">' +
-    (Img "p-$($fp.slug)" $fp.$lang.title '100vw') +
-    '<span class="feat__body"><span class="eyebrow">' + (Enc $u.featured) + '</span><span class="h2 feat__title">' + (Enc $fp.$lang.title) + '</span>' +
-    '<span class="feat__meta">' + (Enc $fp.$lang.scope) + '<br>' + $metaLine + '</span>' +
-    '<span class="btn btn--red"><span>' + (Enc $u.viewProject) + '</span><span class="btn__ico">' + $icons.arrow + '</span></span></span></a></div></section>'
   $crumb = '<a href="' + $u.paths.home + '">' + (Enc $u.nav.home) + '</a> / ' + (Enc $u.nav.projects)
-  $body = (PHero $u $u.workLabel @($u.projectsTitle) $u.projectsIntro "p-$($fp.slug)-01-cephe" $crumb -Short) + $feat +
-    '<section class="section tight-top"><div class="wrap"><div class="section-head"><div><div class="eyebrow" data-r>' + (Enc $u.byCategory) + '</div><h2 class="h2" data-r>' + (Enc $u.spacesTitle) + '</h2></div><p class="lead" data-r>' + (Enc $fp.$lang.story) + '</p></div>' +
+  $body = (PHero $u $u.workLabel @($u.projectsTitle) $u.projectsIntro "p-$($fp.slug)-01-cephe" $crumb -Short) +
+    '<section class="section" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap">' +
     '<div class="filters" role="group">' + $chipHtml + '</div><div class="pgrid">' + $grid + '</div></div></section>' + (CtaBlock $u)
   Out-Page $u.paths.projects (Layout -lang $lang -url $u.paths.projects -title $u.projectsTitle -desc $u.projectsIntro -body $body -alt $uo.paths.projects -og "p-$($fp.slug)" -active 'projects')
 
@@ -427,7 +427,7 @@ $(CtaBlock $u)
     }
 
     $body += '<section class="section"><div class="wrap">' +
-      '<div class="scope"><div class="eyebrow" data-r>' + (Enc $u.featured) + '</div><p data-r>' + (Enc $t.story) + '</p></div>' +
+      '<div class="scope"><div class="eyebrow" data-r>' + (Enc $t.type) + '</div><p data-r>' + (Enc $t.story) + '</p></div>' +
       '<dl class="facts" style="margin:0 0 40px">' + $facts + '</dl>' +
       '<div class="filters" data-r>' + $jump + '</div>' + $sections + '</div></section>' + (CtaBlock $u)
 
