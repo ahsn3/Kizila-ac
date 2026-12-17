@@ -7,6 +7,7 @@
   var body = document.body;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var scrollUntil = 0; // touch devices: time until which the page counts as "being scrolled"
   doc.classList.add('js');
 
   /* ---------- Intro: wait for fonts (max 700ms) so text never jumps ---------- */
@@ -187,6 +188,13 @@
       raf = 0;
       var dt = last ? Math.min(48, t - last) : 16;
       last = t;
+      // on touch screens the carousel rests while the page is being scrolled,
+      // so the phone only has one moving thing to draw; it eases back in after
+      if (!finePointer && !dragging && t < scrollUntil) {
+        vel = 0;
+        if (visible) raf = requestAnimationFrame(loop);
+        return;
+      }
       if (!dragging) {
         if (flick) {
           x += flick * dt;
@@ -343,7 +351,7 @@
       pbg.style.transform = 'translate3d(0,' + (y * 0.3).toFixed(1) + 'px,0)';
     }
 
-    if (mqAnim && !reduce && dy) {
+    if (mqAnim && !reduce && finePointer && dy) {
       mqBoost = Math.min(5, mqBoost + Math.abs(dy) * 0.04);
       if (!mqRaf) mqRaf = requestAnimationFrame(mqTick);
     }
@@ -373,6 +381,7 @@
     lastY = y;
   }
   function onScroll() {
+    if (!finePointer) scrollUntil = performance.now() + 160;
     if (!ticking) { ticking = true; requestAnimationFrame(frame); }
   }
   window.addEventListener('scroll', onScroll, { passive: true });

@@ -2540,3 +2540,43 @@ body.menu-open .menu__foot {
   padding: 0;
   margin: 0;
 }
+
+/* ==========================================================================
+   v5: lighter rendering on touch screens (phones / tablets)
+   ========================================================================== */
+.stat__num {
+  font-variant-numeric: tabular-nums;
+}
+.stat {
+  contain: layout paint;
+}
+@media (hover: none) {
+  /* frosted-glass blur is costly while scrolling: use a solid tint instead */
+  .hdr.is-solid {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(15, 14, 13, 0.94);
+  }
+  .btn--ghost,
+  .wcard__tag {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .wcard__tag {
+    background: rgba(15, 14, 13, 0.72);
+  }
+  /* carousel photos: no extra zoom layer per card */
+  .work__track .wcard__img img {
+    transform: none;
+    transition: none;
+  }
+  .work__track .wcard__img {
+    transform: translateZ(0);
+  }
+  .work__viewport {
+    contain: layout paint;
+  }
+  .manifesto__text .w {
+    transition-duration: 0.25s;
+  }
+}
