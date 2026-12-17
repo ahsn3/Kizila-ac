@@ -286,7 +286,9 @@ foreach ($lang in $langs) {
     $wcards += '<a class="wcard" href="' + (ProjUrl $fp $lang) + '#' + $g + '"><div class="wcard__img">' + (Img "p-$($fp.slug)-$pick" (GroupName $g $lang) '(max-width: 900px) 78vw, 34vw') +
       '<span class="wcard__tag">' + (Enc $fp.$lang.title) + '</span></div><div class="wcard__foot"><h3 class="wcard__title">' + (Enc (GroupName $g $lang)) + '</h3><span class="wcard__meta">' + $gp.Count + ' ' + (Enc $u.photos) + '</span></div></a>'
   }
-  $workSub = '<p class="muted" style="margin:-8px 0 26px;max-width:420px">' + (Enc $fp.$lang.title) + ' &middot; ' + (Enc $fp.$lang.scope) + '</p>'
+  $wcards = $wcards -replace 'loading="lazy"', 'loading="eager" fetchpriority="low"'
+  $wcardsDup = ($wcards -replace '<a class="wcard" ', '<a class="wcard" aria-hidden="true" tabindex="-1" ')
+  $workSub = '<p class="lead" style="margin-bottom:22px">' + (Enc $fp.$lang.title) + ' &middot; ' + (Enc $fp.$lang.scope) + '</p>'
 
   $scards = ''
   $n = 0
@@ -333,24 +335,12 @@ foreach ($lang in $langs) {
   </div>
 </section>
 <section class="work">
-  <div class="work__pin">
-    <div class="wrap work__intro work__intro--m">
-        <div class="eyebrow">$(Enc $u.workLabel)</div>
-        <h2 class="h2">$(Enc $u.workTitle)</h2>
-        $workSub
-        <a class="link-arrow" href="$($u.paths.projects)">$(Enc $u.allProjects)$($icons.right)</a>
-      </div>
-    <div class="work__track">
-      <div class="work__intro">
-        <div class="eyebrow">$(Enc $u.workLabel)</div>
-        <h2 class="h2">$(Enc $u.workTitle)</h2>
-        $workSub
-        <a class="link-arrow" href="$($u.paths.projects)">$(Enc $u.allProjects)$($icons.right)</a>
-      </div>
-      $wcards
-      <a class="work__end" href="$($u.paths.projects)"><span class="circle">$($icons.arrow)</span>$(Enc $u.allProjects)</a>
-    </div>
-    <div class="work__progress"><i></i></div>
+  <div class="wrap section-head">
+    <div><div class="eyebrow" data-r>$(Enc $u.workLabel)</div><h2 class="h2" data-r>$(Enc $u.workTitle)</h2></div>
+    <div data-r>$workSub<a class="link-arrow" href="$($u.paths.projects)">$(Enc $u.allProjects)$($icons.right)</a></div>
+  </div>
+  <div class="work__viewport" data-r>
+    <div class="work__track">$wcards$wcardsDup</div>
   </div>
 </section>
 <section class="section section--ink2">
@@ -513,7 +503,6 @@ $(CtaBlock $u)
   }
 
   # ------------------------------------------------------------ CONTACT
-  $f = $u.form
   $crumb = '<a href="' + $u.paths.home + '">' + (Enc $u.nav.home) + '</a> / ' + (Enc $u.nav.contact)
   $info = '<div class="cinfo">' +
     '<a href="' + $C.phoneHref + '" data-r><span class="ico">' + $icons.phone + '</span><span><small>' + (Enc $u.phoneLabel) + '</small><strong>' + $C.phone + '</strong></span></a>' +
@@ -521,17 +510,10 @@ $(CtaBlock $u)
     '<a href="mailto:' + $C.email + '" data-r><span class="ico">' + $icons.mail + '</span><span><small>' + (Enc $u.emailLabel) + '</small><strong>' + $C.email + '</strong></span></a>' +
     '<a href="' + $C.instagram + '" target="_blank" rel="noopener" data-r><span class="ico">' + $icons.insta + '</span><span><small>Instagram</small><strong>@kizilagacinsaat</strong></span></a>' +
     '<div data-r><span class="ico">' + $icons.pin + '</span><span><small>' + (Enc $u.addressLabel) + '</small><strong>' + (Enc $u.address) + '</strong></span></div></div>'
-  $form = '<form class="form" name="contact" method="POST" action="' + $u.paths.contact + '?sent=1" data-netlify="true" netlify-honeypot="bot-field" data-r>' +
-    '<input type="hidden" name="form-name" value="contact"><p class="hp"><label>Bot <input name="bot-field"></label></p>' +
-    '<div class="field"><input id="f-name" name="name" required placeholder=" " autocomplete="name"><label for="f-name">' + (Enc $f.name) + '</label></div>' +
-    '<div class="field"><input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel"><label for="f-phone">' + (Enc $f.phone) + '</label></div>' +
-    '<div class="field full"><input id="f-email" name="email" type="email" required placeholder=" " autocomplete="email"><label for="f-email">' + (Enc $f.email) + '</label></div>' +
-    '<div class="field full"><input id="f-subject" name="subject" placeholder=" "><label for="f-subject">' + (Enc $f.subject) + '</label></div>' +
-    '<div class="field full"><textarea id="f-msg" name="message" required placeholder=" "></textarea><label for="f-msg">' + (Enc $f.message) + '</label></div>' +
-    '<button class="btn btn--dark" type="submit"><span>' + (Enc $f.send) + '</span><span class="btn__ico">' + $icons.arrow + '</span></button>' +
-    '<div class="form__ok" role="status">' + (Enc $f.sent) + '</div></form>'
+  $cbig = '<div class="cbig"><div class="eyebrow" data-r>' + (Enc $u.ctaTitle) + '</div><p class="prose-lg" data-r>' + (Enc $u.ctaText) + '</p>' +
+    '<div class="cta__actions" data-r>' + (Btn $C.whatsapp $u.whatsapp 'btn--red' ' target="_blank" rel="noopener"') + (Btn $C.phoneHref $u.ctaCall 'btn--ghost') + '</div></div>'
   $body = (PHero $u $u.nav.contact @($u.contactTitle) $u.contactIntro '' $crumb -Short) +
-    '<section class="section tight-top"><div class="wrap contact">' + $info + $form + '</div></section>'
+    '<section class="section tight-top"><div class="wrap contact">' + $cbig + $info + '</div></section>'
   Out-Page $u.paths.contact (Layout -lang $lang -url $u.paths.contact -title $u.nav.contact -desc $u.contactIntro -body $body -alt $uo.paths.contact -active 'contact')
 }
 
