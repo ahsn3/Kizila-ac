@@ -84,6 +84,23 @@
     h.classList.add('wsplit');
   });
 
+  /* ---------- Decode photos before they reach the screen ----------
+     Photos that fade in start invisible, so the browser would decode them
+     all in the frame they appear (a visible hitch on phones). Decoding them
+     ahead of time, off the main thread, keeps scrolling smooth. */
+  if ('IntersectionObserver' in window) {
+    var dio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        dio.unobserve(e.target);
+        var im = e.target;
+        var go = function () { if (im.decode) im.decode().catch(function () {}); };
+        if (im.complete) go(); else im.addEventListener('load', go, { once: true });
+      });
+    }, { rootMargin: '1500px 0px' });
+    document.querySelectorAll('main img').forEach(function (im) { dio.observe(im); });
+  }
+
   /* ---------- Reveal on scroll ---------- */
   var revealEls = document.querySelectorAll('[data-r]');
   if ('IntersectionObserver' in window && !reduce) {
@@ -110,15 +127,22 @@
         var el = e.target;
         var end = parseInt(el.getAttribute('data-count'), 10);
         if (reduce) { el.textContent = end; return; }
-        var t0 = performance.now();
+        var t0 = performance.now(), shown = -1, node = el.firstChild;
         (function tick(t) {
           var k = Math.min(1, (t - t0) / 1800);
-          el.textContent = Math.round(end * (1 - Math.pow(1 - k, 4)));
+          var v = Math.round(end * (1 - Math.pow(1 - k, 4)));
+          // write only when the number really changes, straight into the text node
+          if (v !== shown) { shown = v; node.nodeValue = v; }
           if (k < 1) requestAnimationFrame(tick);
         })(t0);
       });
     }, { threshold: 0.6 });
-    counters.forEach(function (c) { c.textContent = '0'; cio.observe(c); });
+    counters.forEach(function (c) {
+      // reserve the final width so the counting digits never move the layout
+      c.style.minWidth = String(c.getAttribute('data-count')).length + 'ch';
+      c.textContent = '0';
+      cio.observe(c);
+    });
   }
 
   /* ---------- Hero slider ---------- */
@@ -135,26 +159,51 @@
     hero.style.setProperty('--slide-ms', MS + 'ms');
     var loadSlide = function (s) {
       var im = s.querySelector('img[data-src]');
-      if (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); }
+      if (im) {
+        if (im.dataset.srcset) { im.srcset = im.dataset.srcset; im.removeAttribute('data-srcset'); }
+        im.src = im.dataset.src; im.removeAttribute('data-src');
+      }
+    };
+    // decode the next photo in the background so the swap never stalls a frame
+    var prepNext = function () {
+      var nx = slides[(cur + 1) % slides.length];
+      loadSlide(nx);
+      var im = nx.querySelector('img');
+      if (im && im.decode) im.decode().catch(function () {});
+    };
+    var heroOn = true;
+    var arm = function () {
+      clearTimeout(timer);
+      if (!reduce && heroOn && slides.length > 1) timer = setTimeout(function () { go(cur + 1); }, MS);
     };
     var go = function (i) {
       slides[cur].classList.remove('is-on');
       if (bars[cur]) bars[cur].classList.remove('is-on');
       cur = (i + slides.length) % slides.length;
       loadSlide(slides[cur]);
-      if (bars[cur]) { void bars[cur].offsetWidth; bars[cur].classList.add('is-on'); }
+      if (bars[cur]) { var bb = bars[cur]; requestAnimationFrame(function () { bb.classList.add('is-on'); }); }
       slides[cur].classList.add('is-on');
       if (countEl) countEl.textContent = ('0' + (cur + 1)).slice(-2);
-      clearTimeout(timer);
-      if (!reduce) timer = setTimeout(function () { go(cur + 1); }, MS);
+      arm();
+      setTimeout(prepNext, 1500);
     };
     bars.forEach(function (b, i) { b.addEventListener('click', function () { go(i); }); });
     window.addEventListener('load', function () {
-      setTimeout(function () { slides.forEach(loadSlide); }, 1200);
+      setTimeout(prepNext, 1200);
     });
     if (slides.length > 1) {
       if (bars[0]) bars[0].classList.add('is-on');
-      if (!reduce) timer = setTimeout(function () { go(1); }, MS);
+      arm();
+    }
+    // the slideshow rests while it is scrolled out of view
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        var vis = en[0].isIntersecting;
+        if (vis === heroOn) return;
+        heroOn = vis;
+        hero.classList.toggle('is-paused', !vis);
+        if (vis) go(cur + 1); else clearTimeout(timer);
+      }, { threshold: 0.05 }).observe(hero);
     }
   }
 
@@ -317,6 +366,8 @@
 
   /* ---------- Process line + progress bar ---------- */
   var proc = document.querySelector('.process');
+  var procLine = proc && proc.querySelector('.process__line i');
+  var procLast = -1;
   var bar = document.querySelector('.progress');
 
   /* ---------- One scroll loop ---------- */
@@ -375,7 +426,9 @@
       var pr = proc.getBoundingClientRect();
       if (pr.top < vh && pr.bottom > 0) {
         var pp = Math.max(0, Math.min(1, (vh * 0.8 - pr.top) / (pr.height + vh * 0.2)));
-        proc.style.setProperty('--p', pp.toFixed(3));
+        // move only the red line (a CSS variable on .process would restyle every child)
+        pp = Math.round(pp * 400) / 400;
+        if (procLine && pp !== procLast) { procLast = pp; procLine.style.transform = 'scaleX(' + pp + ')'; }
       }
     }
     lastY = y;

@@ -2580,3 +2580,35 @@ body.menu-open .menu__foot {
     transition-duration: 0.25s;
   }
 }
+/* counting numbers are boxed: changing a digit re-measures only the box */
+[data-count] {
+  display: inline-block;
+  text-align: left;
+  contain: layout style paint;
+}
+.process__line i {
+  transform: scaleX(0);
+  will-change: transform;
+}
+.stat__num {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .stat__num {
+    font-size: 44px;
+  }
+}
+@media (hover: none) {
+  /* outlined giant text is slow to draw on phones: faint solid fill looks the same */
+  .ftr__word {
+    -webkit-text-stroke: 0;
+    color: rgba(237, 232, 224, 0.07);
+  }
+  .cta {
+    contain: paint;
+  }
+}
+.hero.is-paused .hero__bars button::after,
+.hero.is-paused .hero__slide img {
+  animation-play-state: paused;
+}

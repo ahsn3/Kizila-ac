@@ -262,8 +262,7 @@ foreach ($lang in $langs) {
       $im = Img "hero-$i" '' '100vw' -Eager -Hero
     } else {
       # later slides load after the page is idle
-      $im = (Img "hero-$i" '' '100vw' -Hero) -replace ' src="', ' data-src="' -replace ' srcset="[^"]*"', ''
-      $im = $im -replace 'data-src="([^"]*)-900\.jpg"', 'data-src="$1-1920.jpg"'
+      $im = (Img "hero-$i" '' '100vw' -Hero) -replace ' src="', ' data-src="' -replace ' srcset="', ' data-srcset="'
     }
     $slides += '<div class="hero__slide' + $on + '">' + $im + '</div>'
   }
@@ -283,7 +282,7 @@ foreach ($lang in $langs) {
   foreach ($g in (Groups $fp)) {
     $gp = @(GroupPhotos $fp $g)
     $pick = $gp[0]
-    $wcards += '<a class="wcard" href="' + (ProjUrl $fp $lang) + '#' + $g + '"><div class="wcard__img">' + (Img "p-$($fp.slug)-$pick" (GroupName $g $lang) '(max-width: 900px) 78vw, 34vw') +
+    $wcards += '<a class="wcard" href="' + (ProjUrl $fp $lang) + '#' + $g + '"><div class="wcard__img">' + (Img "p-$($fp.slug)-$pick" (GroupName $g $lang) '(max-width: 900px) 42vw, 34vw') +
       '</div><div class="wcard__foot"><h3 class="wcard__title">' + (Enc (GroupName $g $lang)) + '</h3><span class="wcard__meta">' + $gp.Count + ' ' + (Enc $u.photos) + '</span></div></a>'
   }
   $wcards = $wcards -replace 'loading="lazy"', 'loading="eager" fetchpriority="low"'
@@ -345,7 +344,7 @@ foreach ($lang in $langs) {
     <div><div class="eyebrow" data-r>$(Enc $u.workLabel)</div><h2 class="h2" data-r>$(Enc $u.workTitle)</h2></div>
     <div data-r>$workSub<a class="link-arrow" href="$($u.paths.projects)">$(Enc $u.allProjects)$($icons.right)</a></div>
   </div>
-  <div class="work__viewport" data-r>
+  <div class="work__viewport">
     <div class="work__track">$wcards$wcardsDup</div>
   </div>
 </section>
