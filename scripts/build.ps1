@@ -98,7 +98,8 @@ function Layout {
   $pageLinks = (@('home') + $navKeys | ForEach-Object { '<li><a href="' + $u.paths.$_ + '">' + (Enc $u.nav.$_) + '</a></li>' }) -join ''
   $ogUrl = $C.siteUrl.TrimEnd('/') + $url
   $altUrl = $C.siteUrl.TrimEnd('/') + $alt
-  $ogImg = 'https://kizilagac.netlify.app' + (ImgUrl $og 1600)
+  # link previews (WhatsApp, Instagram, Facebook...) always show the logo
+  $ogImg = $C.siteUrl.TrimEnd('/') + '/assets/img/og-logo.jpg'
 
   return @"
 <!DOCTYPE html>
@@ -117,10 +118,19 @@ function Layout {
 <meta property="og:site_name" content="$($B.full)">
 <meta property="og:title" content="$fullTitle">
 <meta property="og:description" content="$(Enc $desc)">
+<meta property="og:url" content="$ogUrl">
 <meta property="og:image" content="$ogImg">
+<meta property="og:image:secure_url" content="$ogImg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$($B.full)">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$fullTitle">
+<meta name="twitter:description" content="$(Enc $desc)">
+<meta name="twitter:image" content="$ogImg">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-<link rel="apple-touch-icon" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/og-logo-square.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
@@ -434,14 +444,7 @@ $(CtaBlock $u)
     Out-Page $url (Layout -lang $lang -url $url -title $t.title -desc ($t.title + ' - ' + $t.scope) -body $body -alt (ProjUrl $p $other) -og "p-$($p.slug)" -active 'projects')
   }
 
-  # ------------------------------------------------------------ SERVICES
-  $bim = ''
-  $n = 0
-  foreach ($bm in $site.bim.$lang) {
-    $n++
-    $bim += '<div class="bimcard" data-r style="--d:' + ('{0:0.00}' -f (($n - 1) * 0.08)) + 's"><span>0' + $n + '</span><h3>' + (Enc $bm[0]) + '</h3><p>' + (Enc $bm[1]) + '</p></div>'
-  }
-  $bimSection = '<section class="section section--paper"><div class="wrap"><div class="section-head"><div><div class="eyebrow" data-r>BIM</div><h2 class="h2" data-r>' + (Enc $u.bimTitle) + '</h2></div><p class="lead" data-r>' + (Enc $u.bimText) + '</p></div><div class="bimgrid">' + $bim + '</div></div></section>'
+  $bimSection = ''
 
   $crumb = '<a href="' + $u.paths.home + '">' + (Enc $u.nav.home) + '</a> / ' + (Enc $u.nav.services)
   $body = (PHero $u $u.servicesLabel @($u.servicesTitle) $u.servicesIntro 's-mimarlik' $crumb -Short) +

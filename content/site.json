@@ -141,14 +141,14 @@
       "slug": { "tr": "proje-yonetimi-danismanlik", "en": "project-management-consultancy" },
       "tr": {
         "title": "Proje Yönetimi & Danışmanlık",
-        "short": "Zaman, bütçe ve kalite dengesini koruyan, BIM destekli profesyonel proje yönetimi.",
+        "short": "Zaman, bütçe ve kalite dengesini koruyan profesyonel proje yönetimi.",
         "intro": "Proje yönetimi ve danışmanlık hizmetlerimiz, planlama, tasarım ve uygulama süreçlerinin bütüncül bir yaklaşımla yönetilmesini kapsar. Sürecin başından sonuna kadar zaman, bütçe ve kalite dengesi gözetilerek profesyonel rehberlik sağlanır.",
         "list": ["Konut, ofis, kafe, mağaza ve ticari yapılar için mimari proje çizimi", "Mevzuata uygun ruhsat ve uygulama projeleri", "Nihai hâli gösteren 3D görselleştirme", "Alan planlaması ve yerleşim çözümleri"],
         "outro": "Disiplinler arası iletişim sağlanarak olası sorunlar önceden öngörülür. Projeleriniz daha planlı, sürdürülebilir ve sorunsuz ilerler."
       },
       "en": {
         "title": "Project Management & Consultancy",
-        "short": "BIM-supported project management that protects your time, budget and quality.",
+        "short": "Professional project management that protects your time, budget and quality.",
         "intro": "Our project management and consultancy services manage planning, design and construction as one coordinated process. From start to finish we provide professional guidance that balances time, budget and quality.",
         "list": ["Architectural drawings for residential, office, café, retail and commercial buildings", "Permit and construction drawings that meet regulations", "3D visualisation of the final result", "Space planning and layout solutions"],
         "outro": "By keeping every discipline in sync, problems are anticipated early — so your project runs more smoothly and predictably."
@@ -156,20 +156,6 @@
     }
   ],
 
-  "bim": {
-    "tr": [
-      ["Süreç Yönetimi ve Yol Haritası", "Projeye uygun BIM süreç planı hazırlanır ve her aşamanın doğru ilerlemesi sağlanır."],
-      ["BIM Çalışma Planı (BEP)", "Projenin tüm standart, yöntem ve sorumluluklarını tanımlayan BEP dosyası oluşturulur ve uygulanması denetlenir."],
-      ["BIM Proje Yönetimi", "Toplantılar, koordinasyon süreçleri ve teslim kontrolleri yönetilerek projenin sorunsuz ilerlemesi sağlanır."],
-      ["Koordinasyon ve Süpervizyon", "Çakışmalar, raporlamalar ve süreç adımları düzenli takip edilerek ekipler arası uyum sağlanır."]
-    ],
-    "en": [
-      ["Process & Roadmap", "A BIM process plan tailored to the project keeps every phase on track."],
-      ["BIM Execution Plan (BEP)", "We create and enforce the BEP that defines every standard, method and responsibility."],
-      ["BIM Project Management", "Meetings, coordination and delivery checks are run so the project progresses smoothly."],
-      ["Coordination & Supervision", "Clashes, reporting and milestones are tracked regularly to keep all teams aligned."]
-    ]
-  },
 
   "about": {
     "img1": "wp-content/uploads/2026/01/mutfak-4-1536x1032-1.jpg",
@@ -186,7 +172,7 @@
         "Yalnızca bugünün ihtiyaçlarına değil, geleceğin beklentilerine de odaklanıyoruz. Sürdürülebilirlik, çevreye duyarlılık ve enerji verimliliği ilkelerini çalışmalarımızın merkezine alıyoruz.",
         "Planlama aşamasından teslime kadar tüm süreçleri şeffaf, disiplinli ve profesyonel bir şekilde yönetiyoruz. Müşterilerimizle kurduğumuz güvene dayalı ilişkiyi en büyük değerimiz olarak görüyoruz."
       ],
-      "values": [["Güven", "Şeffaf süreç, net iletişim ve verilen sözün arkasında durmak."], ["Kalite", "Kaliteli malzeme, titiz işçilik ve uzun ömürlü çözümler."], ["Sürdürülebilirlik", "Çevreye duyarlı, enerji verimli ve geleceğe değer katan yapılar."], ["Teknoloji", "BIM ve dijital proje yönetimiyle sahaya çıkmadan çözülen sorunlar."]]
+      "values": [["Güven", "Şeffaf süreç, net iletişim ve verilen sözün arkasında durmak."], ["Kalite", "Kaliteli malzeme, titiz işçilik ve uzun ömürlü çözümler."], ["Sürdürülebilirlik", "Çevreye duyarlı, enerji verimli ve geleceğe değer katan yapılar."], ["Teknoloji", "3D tasarım ve dijital proje yönetimiyle sahaya çıkmadan çözülen sorunlar."]]
     },
     "en": {
       "title": "Value built on trust — the key to quality living",
@@ -200,7 +186,7 @@
         "We focus not only on today's needs but on tomorrow's expectations, putting sustainability, environmental care and energy efficiency at the centre of our work.",
         "From planning to handover we run every process transparently, with discipline and professionalism. The trust we build with our clients is our greatest asset."
       ],
-      "values": [["Trust", "A transparent process, clear communication and keeping our word."], ["Quality", "Quality materials, meticulous workmanship and long-lasting solutions."], ["Sustainability", "Energy-efficient, environmentally conscious buildings that add value."], ["Technology", "BIM and digital project management that solve problems before they reach site."]]
+      "values": [["Trust", "A transparent process, clear communication and keeping our word."], ["Quality", "Quality materials, meticulous workmanship and long-lasting solutions."], ["Sustainability", "Energy-efficient, environmentally conscious buildings that add value."], ["Technology", "3D design and digital project management that solve problems before they reach site."]]
     }
   },
 
@@ -222,7 +208,7 @@
       "lang": "tr", "locale": "tr_TR", "otherLang": "EN",
       "nav": { "home": "Ana Sayfa", "projects": "Projeler", "services": "Hizmetler", "about": "Hakkımızda", "insights": "Bilgi Köşesi", "contact": "İletişim" },
       "paths": { "home": "/", "projects": "/projeler/", "project": "/project/", "services": "/hizmetler/", "service": "/service/", "about": "/hakkimizda/", "insights": "/bilgi-kosesi/", "article": "/", "contact": "/iletisim/" },
-      "brandSub": "İnşaat · Mimarlık · BIM",
+      "brandSub": "İnşaat · Mimarlık · İç Mimarlık",
       "heroEyebrow": "Mimarlık · İç Mimarlık · Uygulama",
       "heroTitle": ["Hayallerinizi", "İnşa Ediyoruz."],
       "heroText": "Konut ve ticari alanlarda modern mimari, kaliteli uygulama ve anahtar teslim çözümler sunuyoruz. Her projede güveni ve müşteri memnuniyetini ön planda tutuyoruz.",
@@ -234,31 +220,31 @@
       "workLabel": "Seçili İşler", "workTitle": "Mekânlar, detaylar, hikâyeler.", "allProjects": "Tüm projeler",
       "servicesLabel": "Hizmetler", "servicesTitle": "Fikirden anahtar teslime, tek ekip.", "discover": "Keşfet",
       "processLabel": "Süreç", "processTitle": "Nasıl çalışıyoruz",
-      "process": [["Keşif & Analiz", "Mekânı yerinde inceliyor, ihtiyaçları, bütçeyi ve zaman planını netleştiriyoruz."], ["Tasarım & BIM", "Konsepti 3D görsellerle somutlaştırıyor, projeyi BIM ile sahaya çıkmadan koordine ediyoruz."], ["Uygulama", "Usta ekiplerimizle şantiyeyi planlı, kontrollü ve şeffaf şekilde yönetiyoruz."], ["Anahtar Teslim", "Son detayına kadar kontrol edilmiş, yaşamaya hazır mekânı teslim ediyoruz."]],
+      "process": [["Keşif & Analiz", "Mekânı yerinde inceliyor, ihtiyaçları, bütçeyi ve zaman planını netleştiriyoruz."], ["Tasarım & 3D", "Konsepti 3D görsellerle somutlaştırıyor, tüm detayları sahaya çıkmadan netleştiriyoruz."], ["Uygulama", "Usta ekiplerimizle şantiyeyi planlı, kontrollü ve şeffaf şekilde yönetiyoruz."], ["Anahtar Teslim", "Son detayına kadar kontrol edilmiş, yaşamaya hazır mekânı teslim ediyoruz."]],
       "insightsLabel": "Bilgi Köşesi", "insightsTitle": "Sektörden notlar", "readMore": "Devamını oku", "allArticles": "Tüm yazılar",
       "ctaTitle": "Hayalinizdeki mekânı birlikte inşa edelim.", "ctaText": "Projenizi anlatın; ücretsiz keşfe gelelim ve sonraki adımları birlikte planlayalım.", "ctaButton": "Bize Ulaşın", "ctaCall": "Hemen Arayın",
       "footerText": "Uzun yıllara dayanan tecrübemizle İstanbul'un dört bir yanında güvenilir ve kaliteli inşaat hizmetleri sunuyoruz.",
       "footerPages": "Sayfalar", "footerServices": "Hizmetler", "footerContact": "İletişim", "rights": "Tüm hakları saklıdır.",
       "address": "İstanbul, Türkiye", "phoneLabel": "Telefon", "emailLabel": "E-posta", "addressLabel": "Adres",
-      "projectsTitle": "Projeler", "projectsIntro": "Konut, ticari ve kamu yapılarında; tasarımdan BIM koordinasyonuna kadar imza attığımız işlerden bir seçki.", "all": "Tümü",
+      "projectsTitle": "Projeler", "projectsIntro": "Konut, ticari ve kamu yapılarında; tasarımdan anahtar teslime kadar imza attığımız işlerden bir seçki.", "all": "Tümü",
       "client": "İş Sahibi", "contractor": "Ana İşveren", "location": "Konum", "area": "Brüt İnşaat Alanı", "year": "Tarih", "status": "Durum", "completed": "Tamamlandı", "scope": "Kapsam",
       "gallery": "Galeri", "photos": "görsel", "spaces": "mekân", "projectType": "Proje Türü", "spacesLabel": "Mekânlar", "byCategory": "Mekânlara göre", "featured": "Öne çıkan proje", "viewProject": "Projeyi incele", "spacesTitle": "Her mekân, tek bir malzeme dili.", "nextProject": "Sonraki proje", "backProjects": "Tüm projeler",
-      "servicesIntro": "Ücretsiz keşiften proje yönetimine kadar, mekânınızın her aşamasında yanınızdayız.", "bimTitle": "BIM ile çalışıyoruz", "bimText": "Her projede BIM tabanlı süreç yönetimiyle sorunları sahaya çıkmadan çözüyor, zaman ve maliyeti kontrol altında tutuyoruz.",
+      "servicesIntro": "Ücretsiz keşiften proje yönetimine kadar, mekânınızın her aşamasında yanınızdayız.",
       "whatWeOffer": "Neler sunuyoruz", "otherServices": "Diğer hizmetler",
       "aboutLabel": "Hakkımızda", "valuesTitle": "Değerlerimiz",
-      "insightsIntro": "Mimarlık, BIM ve dijital inşaat dünyasından güncel yazılar.",
+      "insightsIntro": "Mimarlık, tasarım ve inşaat dünyasından güncel yazılar.",
       "contactTitle": "Projenizi konuşalım.", "contactIntro": "Bizi arayın ya da WhatsApp'tan yazın; en kısa sürede size dönüş yapalım.",
       "form": { "name": "Adınız", "email": "E-posta", "phone": "Telefon", "subject": "Konu", "message": "Mesajınız", "send": "Gönder", "sent": "Teşekkürler! Mesajınız alındı." },
       "whatsapp": "WhatsApp'tan yazın",
       "notFound": "Aradığınız sayfa bulunamadı.", "backHome": "Ana sayfaya dön",
       "months": ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],
-      "metaDesc": "Kızılağaç İnşaat — İstanbul merkezli mimarlık, iç mimarlık, BIM danışmanlığı ve anahtar teslim uygulama hizmetleri."
+      "metaDesc": "Kızılağaç İnşaat — İstanbul merkezli mimarlık, iç mimarlık, proje yönetimi ve anahtar teslim uygulama hizmetleri."
     },
     "en": {
       "lang": "en", "locale": "en_US", "otherLang": "TR",
       "nav": { "home": "Home", "projects": "Projects", "services": "Services", "about": "About", "insights": "Insights", "contact": "Contact" },
       "paths": { "home": "/en/", "projects": "/en/projects/", "project": "/en/project/", "services": "/en/hizmetler/", "service": "/en/service/", "about": "/en/about-us/", "insights": "/en/bilgi-kosesi/", "article": "/en/", "contact": "/en/contact/" },
-      "brandSub": "Construction · Architecture · BIM",
+      "brandSub": "Construction · Architecture · Interiors",
       "heroEyebrow": "Architecture · Interiors · Construction",
       "heroTitle": ["We Build", "Your Dreams."],
       "heroText": "Modern architecture, quality workmanship and turnkey solutions for residential and commercial spaces — with trust and client satisfaction at the heart of every project.",
@@ -270,25 +256,25 @@
       "workLabel": "Selected Work", "workTitle": "Spaces, details, stories.", "allProjects": "All projects",
       "servicesLabel": "Services", "servicesTitle": "From idea to turnkey, one team.", "discover": "Discover",
       "processLabel": "Process", "processTitle": "How we work",
-      "process": [["Survey & Analysis", "We inspect your space on site and clarify needs, budget and timeline."], ["Design & BIM", "We bring the concept to life in 3D and coordinate everything in BIM before it reaches site."], ["Construction", "Our crews run the site in a planned, controlled and transparent way."], ["Turnkey Handover", "We hand over a space checked down to the last detail, ready to live in."]],
+      "process": [["Survey & Analysis", "We inspect your space on site and clarify needs, budget and timeline."], ["Design & 3D", "We bring the concept to life in 3D and settle every detail before work starts on site."], ["Construction", "Our crews run the site in a planned, controlled and transparent way."], ["Turnkey Handover", "We hand over a space checked down to the last detail, ready to live in."]],
       "insightsLabel": "Insights", "insightsTitle": "Notes from the industry", "readMore": "Read more", "allArticles": "All articles",
       "ctaTitle": "Let's build your dream space together.", "ctaText": "Tell us about your project — we'll come for a free survey and plan the next steps together.", "ctaButton": "Get in Touch", "ctaCall": "Call Us",
       "footerText": "Reliable, high-quality construction services across Istanbul, backed by years of experience.",
       "footerPages": "Pages", "footerServices": "Services", "footerContact": "Contact", "rights": "All rights reserved.",
       "address": "Istanbul, Türkiye", "phoneLabel": "Phone", "emailLabel": "Email", "addressLabel": "Address",
-      "projectsTitle": "Projects", "projectsIntro": "A selection of residential, commercial and public projects — from design to BIM coordination.", "all": "All",
+      "projectsTitle": "Projects", "projectsIntro": "A selection of residential, commercial and public projects — from design to turnkey delivery.", "all": "All",
       "client": "Client", "contractor": "Main Contractor", "location": "Location", "area": "Gross Area", "year": "Year", "status": "Status", "completed": "Completed", "scope": "Scope",
       "gallery": "Gallery", "photos": "photos", "spaces": "spaces", "projectType": "Project Type", "spacesLabel": "Spaces", "byCategory": "By space", "featured": "Featured project", "viewProject": "View project", "spacesTitle": "Every space, one material language.", "nextProject": "Next project", "backProjects": "All projects",
-      "servicesIntro": "From the free survey to project management, we're with you at every stage.", "bimTitle": "We work in BIM", "bimText": "Every project runs on a BIM-based process, so problems are solved before they reach site and time and cost stay under control.",
+      "servicesIntro": "From the free survey to project management, we're with you at every stage.",
       "whatWeOffer": "What we offer", "otherServices": "Other services",
       "aboutLabel": "About us", "valuesTitle": "Our values",
-      "insightsIntro": "Articles on architecture, BIM and digital construction.",
+      "insightsIntro": "Articles on architecture, design and construction.",
       "contactTitle": "Let's talk about your project.", "contactIntro": "Call us or message us on WhatsApp — we'll get back to you shortly.",
       "form": { "name": "Your name", "email": "Email", "phone": "Phone", "subject": "Subject", "message": "Your message", "send": "Send", "sent": "Thank you! Your message has been received." },
       "whatsapp": "Message on WhatsApp",
       "notFound": "The page you're looking for can't be found.", "backHome": "Back to home",
       "months": ["January","February","March","April","May","June","July","August","September","October","November","December"],
-      "metaDesc": "Kızılağaç İnşaat — Istanbul-based architecture, interior design, BIM consultancy and turnkey construction."
+      "metaDesc": "Kızılağaç İnşaat — Istanbul-based architecture, interior design, project management and turnkey construction."
     }
   }
 }
