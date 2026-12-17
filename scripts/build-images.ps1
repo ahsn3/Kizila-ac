@@ -59,6 +59,11 @@ function Build([string]$key, [string]$rel, [int[]]$widths) {
   if ($done -and $manifest.Contains($key) -and -not $Force) { return }
   $src = Resolve-Source $rel
   if (-not $src) { Write-Host "MISSING $key <- $rel"; return }
+  if ($done -and -not $Force) {
+    # outputs exist: only record the size
+    $img = [System.Drawing.Image]::FromFile($src)
+    $manifest[$key] = @($img.Width, $img.Height); $img.Dispose(); return
+  }
   $img = [System.Drawing.Image]::FromFile($src)
   try {
     $made = @()
@@ -78,9 +83,8 @@ for ($i = 0; $i -lt $site.hero.Count; $i++) { Build "hero-$i" $site.hero[$i] @(9
 
 foreach ($p in $site.projects) {
   Build "p-$($p.slug)" $p.cover $big
-  $dir = [IO.Path]::GetDirectoryName($p.cover) -replace '\\', '/'
-  for ($i = 0; $i -lt $p.gallery.Count; $i++) {
-    Build "p-$($p.slug)-g$i" ("wp-content/uploads/2025/12/" + $p.gallery[$i]) $big
+  foreach ($ph in $p.photos) {
+    Build "p-$($p.slug)-$ph" ($p.dir + '/' + $ph + '.jpg') $big
   }
 }
 foreach ($s in $site.services) { Build "s-$($s.key)" $s.img $big }

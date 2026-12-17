@@ -14,128 +14,34 @@
     "hero-background/hero-kitchen.png",
     "hero-background/hero-architecture.png"
   ],
-
   "categories": {
-    "mutfak": { "tr": "Mutfak", "en": "Kitchen" },
-    "salon": { "tr": "Salon", "en": "Living" },
-    "villa": { "tr": "Villa", "en": "Villa" },
-    "ofis": { "tr": "Ofis", "en": "Office" },
-    "lobi": { "tr": "Lobi", "en": "Lobby" },
-    "otel": { "tr": "Otel", "en": "Hotel" }
+    "cephe": { "tr": "Cephe", "en": "Facade" },
+    "salon": { "tr": "Restoran Salonu", "en": "Dining Hall" },
+    "bar": { "tr": "Bar & Sahne", "en": "Bar & Stage" },
+    "wc": { "tr": "Islak Hacimler", "en": "Restrooms" },
+    "mescit": { "tr": "Mescit", "en": "Prayer Room" },
+    "plan": { "tr": "Plan & 3D", "en": "Plans & 3D" }
   },
-
   "projects": [
     {
-      "slug": "musfak-tasarim", "cat": "mutfak", "featured": true,
-      "cover": "wp-content/uploads/2025/12/mutfak-tasasrim.jpg",
-      "gallery": ["OSTROV-ANAGORSEL.png","OSTROV-2.png","OSTROV-3.png","OSTROV-4.png","OSTROV-5.png","OSTROV-6.png","OSTROV-7.png","OSTROV-8.png","OSTROV-9.png","OSTROV-9.1.png","OSTROV-9.2.png","OSTROV-9.3.png","OSTROV-9.4.png","OSTROV-9.5.png","OSTROV-9.6.png","OSTROV-9.7.png"],
-      "client": "ANT YAPI", "contractor": "MERA", "area": "100.000 m²", "year": "2021–2022",
-      "tr": { "title": "Mutfak Tasarım", "scope": "BIM tabanlı uygulama projesi ve koordinasyon hizmeti", "location": "Moskova / Rusya" },
-      "en": { "title": "Kitchen Design", "scope": "BIM-based construction documentation and coordination", "location": "Moscow / Russia" }
-    },
-    {
-      "slug": "mutfak-tasarim-2", "cat": "mutfak", "featured": true,
-      "cover": "wp-content/uploads/2025/12/mutfak-1.jpg",
-      "gallery": ["HITACHI-ANAGORSEL.png","HITACHI-ANAGORSELSONRASI.png","HITACHI-1.png","HITACHI-2.png","HITACHI-3.png","HITACHI-4.png","HITACHI-5.png","HITACHI-6.png","HITACHI-7.png","HITACHI-8.png","HITACHI-9.png"],
-      "client": "HITACHI ENERGY", "contractor": "", "area": "45.000 m²", "year": "2021–2024",
-      "tr": { "title": "Mutfak Tasarım 2", "scope": "BIM danışmanlık hizmeti + saha BIM danışmanlığı", "location": "Dilovası / Gebze" },
-      "en": { "title": "Kitchen Design 2", "scope": "BIM consultancy + on-site BIM consultancy", "location": "Dilovası / Gebze" }
-    },
-    {
-      "slug": "mutfak-tasarim-3", "cat": "mutfak",
-      "cover": "wp-content/uploads/2025/12/mutfak-4.jpg",
-      "gallery": ["PROJE-3-TOGG-1.png","togg-2.png","togg-3.png"],
-      "client": "PROTA", "contractor": "YMT MÜHENDİSLİK", "area": "200.000 m²", "year": "2020",
-      "tr": { "title": "Mutfak Tasarım 3", "scope": "Mekanik BIM danışmanlık hizmeti", "location": "Bursa" },
-      "en": { "title": "Kitchen Design 3", "scope": "Mechanical BIM consultancy", "location": "Bursa" }
-    },
-    {
-      "slug": "mutfak-tasarim-4", "cat": "mutfak",
-      "cover": "wp-content/uploads/2025/12/IMG_4188-1.jpg",
-      "gallery": ["YUKSEL-1.png","YUKSEL-2.png","YUKSEL-3.png","YUKSEL-4.png","YUKSEL-5.png","YUKSEL-6.png","YUKSEL-7.png","YUKSEL-8.png","YUKSEL-9.png"],
-      "client": "İBB", "contractor": "YÜKSEL PROJE", "area": "45.000 m²", "year": "2021",
-      "tr": { "title": "Mutfak Tasarım 4", "scope": "BIM tabanlı uygulama projesi + koordinasyon hizmeti", "location": "İstanbul" },
-      "en": { "title": "Kitchen Design 4", "scope": "BIM-based construction documentation + coordination", "location": "Istanbul" }
-    },
-    {
-      "slug": "villa-tasarim", "cat": "villa", "featured": true,
-      "cover": "wp-content/uploads/2025/12/villa-tasarim.jpg",
-      "gallery": ["MEGA-1.png","MEGA-2.png","MEGA-3.png","MEGA-4.png","MEGA-5.png"],
-      "client": "ESTA Construction", "contractor": "ENK DIZAYN", "area": "20.000 m²", "year": "2020",
-      "tr": { "title": "Villa Tasarım", "scope": "Mekanik BIM danışmanlığı + koordinasyon hizmeti", "location": "Moskova / Rusya" },
-      "en": { "title": "Villa Design", "scope": "Mechanical BIM consultancy + coordination", "location": "Moscow / Russia" }
-    },
-    {
-      "slug": "yazlik-villa-tasarim", "cat": "villa", "featured": true,
-      "cover": "wp-content/uploads/2025/12/Yazlik-villa-tasarim.jpg",
-      "gallery": ["Adsiz-tasarim-1-2.png","LAKHTA-3.png","LAKHTA-4.png","LAKHTA-5.png"],
-      "client": "Rönesans Holding", "contractor": "EFK MÜHENDİSLİK", "area": "2.500 m²", "year": "2022",
-      "tr": { "title": "Yazlık Villa Tasarım", "scope": "L10–L12 katları arası BIM tabanlı shopdrawing modelleme ve projelendirme", "location": "St. Petersburg / Rusya", "areaNote": "kısmi" },
-      "en": { "title": "Summer Villa Design", "scope": "BIM-based shop-drawing modelling and design for floors L10–L12", "location": "St. Petersburg / Russia", "areaNote": "partial" }
-    },
-    {
-      "slug": "villa-tasarim-2", "cat": "villa",
-      "cover": "wp-content/uploads/2025/12/Gemini_Generated_Image_33rm4b33rm4b33rm-Duzenlendi-scaled-1.png",
-      "gallery": ["TUBITAK-1.png","TUBITAK-2.png","TUBITAK-3.png","TUBITAK-4.png","TUBITAK-5.png","TUBITAK-6.png","TUBITAK-7.png"],
-      "client": "TÜBİTAK", "contractor": "ÇİZİMHANE", "area": "6.000 m²", "year": "2024",
-      "tr": { "title": "Villa Tasarım 2", "scope": "BIM tabanlı avan proje + kesin proje + uygulama projesi + koordinasyon", "location": "Gebze" },
-      "en": { "title": "Villa Design 2", "scope": "BIM-based schematic, final and construction design + coordination", "location": "Gebze" }
-    },
-    {
-      "slug": "salon-tasarim-3", "cat": "salon",
-      "cover": "wp-content/uploads/2026/01/salon-3.jpg",
-      "gallery": [],
-      "client": "", "contractor": "", "area": "", "year": "",
-      "tr": { "title": "Salon Tasarım 3", "scope": "", "location": "" },
-      "en": { "title": "Living Room Design 3", "scope": "", "location": "" }
-    },
-    {
-      "slug": "lobi-tasarim", "cat": "lobi", "featured": true,
-      "cover": "wp-content/uploads/2025/12/lobi-tasarim.jpg",
-      "gallery": ["TEKNOPARK-1.png","TEKNOPARK-2.png","TEKNOPARK-3.png","TEKNOPARK-4.png","TEKNOPARK-5.png","TEKNOPARK-6.png","TEKNOPARK-7.png","TEKNOPARK-8.png"],
-      "client": "Teknopark", "contractor": "YAZGAN TASARIM", "area": "30.000 m²", "year": "2025",
-      "tr": { "title": "Lobi Tasarım", "scope": "BIM tabanlı uygulama projesi + koordinasyon", "location": "İstanbul" },
-      "en": { "title": "Lobby Design", "scope": "BIM-based construction documentation + coordination", "location": "Istanbul" }
-    },
-    {
-      "slug": "calisma-ofis-odasi", "cat": "ofis",
-      "cover": "wp-content/uploads/2025/12/calisma-ofisic.jpg",
-      "gallery": ["HAVELSAN-1-1.png","PROJE-5-MEGA-YUKSEL-1-3.png","havelsan-4.png","havelsan-5.png","havelsan-6.png","havelsan-9.png","havelsan-12.png"],
-      "client": "Havelsan", "contractor": "ERYA", "area": "60.000 m²", "year": "2023",
-      "tr": { "title": "Çalışma Ofis Odası", "scope": "BIM danışmanlık hizmeti", "location": "Ankara" },
-      "en": { "title": "Office Workspace", "scope": "BIM consultancy", "location": "Ankara" }
-    },
-    {
-      "slug": "salon", "cat": "salon",
-      "cover": "wp-content/uploads/2025/12/salon.jpg",
-      "gallery": ["YALOVA-1.png","YALOVA-2.png","YALOVA-3.png","YALOVA-4.png","yalova-5-1.png","yalova-6.png","yalova-7.png"],
-      "client": "Yalova OSB", "contractor": "ARCHON MİMARLIK", "area": "20.000 m²", "year": "2021",
-      "tr": { "title": "Salon", "scope": "BIM danışmanlık hizmeti, şablon oluşturma + modelleme", "location": "Yalova" },
-      "en": { "title": "Living Room", "scope": "BIM consultancy, template set-up + modelling", "location": "Yalova" }
-    },
-    {
-      "slug": "salon-tasarim-1", "cat": "salon",
-      "cover": "wp-content/uploads/2025/12/salon1.jpg",
-      "gallery": ["VETROUTER-1.png","VETROUTER-2.png","VETROUTER-3.png","VETROUTER-4.png","VETROUTER-5.png","VETROUTER-7.png","VETROUTER-8.png","VETROUTER-9.png","VETROUTER-10.png","VETROUTER-11.png","VETROUTER-12.png"],
-      "client": "VETROUTE", "contractor": "", "area": "1.000 m²", "year": "2025",
-      "tr": { "title": "Salon Tasarım 1", "scope": "Konsept tasarım + BIM tabanlı imalat projesi + saha takibi", "location": "Ankara" },
-      "en": { "title": "Living Room Design 1", "scope": "Concept design + BIM-based fabrication drawings + site supervision", "location": "Ankara" }
-    },
-    {
-      "slug": "salon-tasarim-2", "cat": "salon",
-      "cover": "wp-content/uploads/2025/12/salon-4.jpg",
-      "gallery": ["HOBIBAHCESI-1.png","HOBIBAHCESI-2.png","HOBIBAHCESI-3.png","HOBIBAHCESI-4.png","HOBIBAHCESI-5.png","HOBIBAHCESI-6.png","HOBIBAHCESI-7.png","HOBIBAHCESI-8.png","HOBIBAHCESI-9.png"],
-      "client": "Tüzel", "contractor": "TÜZEL", "area": "1.500 m²", "year": "2023",
-      "tr": { "title": "Salon Tasarım 2", "scope": "Konsept tasarım + görselleştirme", "location": "Ankara" },
-      "en": { "title": "Living Room Design 2", "scope": "Concept design + visualisation", "location": "Ankara" }
-    },
-    {
-      "slug": "otel-cephe-tasarim", "cat": "otel", "featured": true,
-      "cover": "wp-content/uploads/2026/01/Adsiz-1920-x-1080-piksel-1.png",
-      "gallery": ["OFIS-1.png","OFIS-5.png","OFIS-6.png","OFIS-7.png","OFIS-8.png","OFIS-9.png","OFIS-10.png","OFIS-12.png","OFIS-13.png","OFIS-14.png"],
-      "client": "Tüzel", "contractor": "TÜZEL", "area": "1.000 m²", "year": "2025",
-      "tr": { "title": "Otel Cephe Tasarım", "scope": "Konsept tasarım + görselleştirme", "location": "Ankara" },
-      "en": { "title": "Hotel Facade Design", "scope": "Concept design + visualisation", "location": "Ankara" }
+      "slug": "armada-restaurant",
+      "cat": "restoran",
+      "featured": true,
+      "dir": "content/photos/armada",
+      "cover": "content/photos/armada/03-salon.jpg",
+      "photos": ["01-cephe","02-cephe","03-salon","04-salon","05-salon","06-salon","07-salon","08-salon","09-salon","10-salon","11-salon","12-salon","13-salon","14-salon","15-salon","16-salon","17-salon","18-salon","19-bar","20-bar","21-bar","22-bar","23-wc","24-wc","25-wc","26-wc","27-wc","28-mescit","29-plan","30-plan","31-plan","32-plan"],
+      "tr": {
+        "title": "Armada Restaurant",
+        "type": "Restoran",
+        "scope": "Restoran iç mimarisi, cephe tasarımı ve 3D görselleştirme",
+        "story": "Işınsal ahşap tavanı, siyah mermer sahnesi, oniks paneller, kemerli nişler ve koyu yeşil seramik ıslak hacimleriyle Armada; sıcak, prestijli ve akılda kalan bir steakhouse deneyimi için tasarlandı. Cepheden salona, bardan mescide kadar her mekân aynı malzeme diliyle bütünleşiyor."
+      },
+      "en": {
+        "title": "Armada Restaurant",
+        "type": "Restaurant",
+        "scope": "Restaurant interior architecture, facade design and 3D visualisation",
+        "story": "With its radial timber ceiling, black marble stage, onyx panels, arched niches and deep-green tiled restrooms, Armada was designed as a warm, prestigious and memorable steakhouse experience. From the facade to the dining hall, the bar and the prayer room, every space shares one material language."
+      }
     }
   ],
 
@@ -324,7 +230,7 @@
       "scroll": "Kaydır",
       "manifesto": "Bizim için inşaat yalnızca yapı üretmek değil; insanların huzurla yaşayabileceği, kendini güvende hissedebileceği kalıcı mekânlar oluşturmaktır.",
       "manifestoLabel": "Yaklaşımımız",
-      "stats": [["14", "", "Seçili proje"], ["530", ".000+ m²", "Projelendirilen alan"], ["7", "", "Şehir"], ["2", "", "Ülke"]],
+      "stats": [["14", "", "Tamamlanan proje"], ["530", ".000+ m²", "Projelendirilen alan"], ["7", "", "Şehir"], ["2", "", "Ülke"]],
       "workLabel": "Seçili İşler", "workTitle": "Mekânlar, detaylar, hikâyeler.", "allProjects": "Tüm projeler",
       "servicesLabel": "Hizmetler", "servicesTitle": "Fikirden anahtar teslime, tek ekip.", "discover": "Keşfet",
       "processLabel": "Süreç", "processTitle": "Nasıl çalışıyoruz",
@@ -336,7 +242,7 @@
       "address": "İstanbul, Türkiye", "phoneLabel": "Telefon", "emailLabel": "E-posta", "addressLabel": "Adres",
       "projectsTitle": "Projeler", "projectsIntro": "Konut, ticari ve kamu yapılarında; tasarımdan BIM koordinasyonuna kadar imza attığımız işlerden bir seçki.", "all": "Tümü",
       "client": "İş Sahibi", "contractor": "Ana İşveren", "location": "Konum", "area": "Brüt İnşaat Alanı", "year": "Tarih", "status": "Durum", "completed": "Tamamlandı", "scope": "Kapsam",
-      "gallery": "Galeri", "nextProject": "Sonraki proje", "backProjects": "Tüm projeler",
+      "gallery": "Galeri", "photos": "görsel", "spaces": "mekân", "projectType": "Proje Türü", "spacesLabel": "Mekânlar", "byCategory": "Mekânlara göre", "featured": "Öne çıkan proje", "viewProject": "Projeyi incele", "spacesTitle": "Her mekân, tek bir malzeme dili.", "nextProject": "Sonraki proje", "backProjects": "Tüm projeler",
       "servicesIntro": "Ücretsiz keşiften proje yönetimine kadar, mekânınızın her aşamasında yanınızdayız.", "bimTitle": "BIM ile çalışıyoruz", "bimText": "Her projede BIM tabanlı süreç yönetimiyle sorunları sahaya çıkmadan çözüyor, zaman ve maliyeti kontrol altında tutuyoruz.",
       "whatWeOffer": "Neler sunuyoruz", "otherServices": "Diğer hizmetler",
       "aboutLabel": "Hakkımızda", "valuesTitle": "Değerlerimiz",
@@ -360,7 +266,7 @@
       "scroll": "Scroll",
       "manifesto": "For us, construction is not just about producing buildings; it is about creating lasting places where people can live peacefully and feel safe.",
       "manifestoLabel": "Our approach",
-      "stats": [["14", "", "Selected projects"], ["530", ",000+ m²", "Area delivered"], ["7", "", "Cities"], ["2", "", "Countries"]],
+      "stats": [["14", "", "Completed projects"], ["530", ",000+ m²", "Area delivered"], ["7", "", "Cities"], ["2", "", "Countries"]],
       "workLabel": "Selected Work", "workTitle": "Spaces, details, stories.", "allProjects": "All projects",
       "servicesLabel": "Services", "servicesTitle": "From idea to turnkey, one team.", "discover": "Discover",
       "processLabel": "Process", "processTitle": "How we work",
@@ -372,7 +278,7 @@
       "address": "Istanbul, Türkiye", "phoneLabel": "Phone", "emailLabel": "Email", "addressLabel": "Address",
       "projectsTitle": "Projects", "projectsIntro": "A selection of residential, commercial and public projects — from design to BIM coordination.", "all": "All",
       "client": "Client", "contractor": "Main Contractor", "location": "Location", "area": "Gross Area", "year": "Year", "status": "Status", "completed": "Completed", "scope": "Scope",
-      "gallery": "Gallery", "nextProject": "Next project", "backProjects": "All projects",
+      "gallery": "Gallery", "photos": "photos", "spaces": "spaces", "projectType": "Project Type", "spacesLabel": "Spaces", "byCategory": "By space", "featured": "Featured project", "viewProject": "View project", "spacesTitle": "Every space, one material language.", "nextProject": "Next project", "backProjects": "All projects",
       "servicesIntro": "From the free survey to project management, we're with you at every stage.", "bimTitle": "We work in BIM", "bimText": "Every project runs on a BIM-based process, so problems are solved before they reach site and time and cost stay under control.",
       "whatWeOffer": "What we offer", "otherServices": "Other services",
       "aboutLabel": "About us", "valuesTitle": "Our values",

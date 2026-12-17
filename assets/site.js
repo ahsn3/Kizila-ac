@@ -284,15 +284,17 @@
     var lbImg = lb.querySelector('img');
     var lbCount = lb.querySelector('.lb__count');
     var idx = 0;
+    var list = gal;
     var show = function (i) {
-      idx = (i + gal.length) % gal.length;
-      lbImg.src = gal[idx].getAttribute('data-lb');
-      lbCount.textContent = idx + 1 + ' / ' + gal.length;
+      idx = (i + list.length) % list.length;
+      lbImg.src = list[idx].getAttribute('data-lb');
+      lbCount.textContent = idx + 1 + ' / ' + list.length;
     };
     var close = function () { lb.classList.remove('is-open'); document.body.style.overflow = ''; };
-    gal.forEach(function (g, i) {
+    gal.forEach(function (g) {
       g.addEventListener('click', function () {
-        show(i);
+        list = Array.prototype.filter.call(gal, function (x) { return x.offsetParent !== null; });
+        show(list.indexOf(g));
         lb.classList.add('is-open');
         document.body.style.overflow = 'hidden';
       });

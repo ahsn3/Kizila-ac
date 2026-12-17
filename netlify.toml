@@ -112,6 +112,120 @@
   to = "/bilgi-kosesi/"
   status = 301
 
+# Old projects (replaced by Armada Restaurant)
+[[redirects]]
+  from = "/project/calisma-ofis-odasi/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/calisma-ofis-odasi/*"
+  to = "/en/projects/"
+  status = 301
+[[redirects]]
+  from = "/project/lobi-tasarim/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/lobi-tasarim/*"
+  to = "/en/projects/"
+  status = 301
+[[redirects]]
+  from = "/project/musfak-tasarim/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/musfak-tasarim/*"
+  to = "/en/projects/"
+  status = 301
+[[redirects]]
+  from = "/project/mutfak-tasarim-2/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/mutfak-tasarim-2/*"
+  to = "/en/projects/"
+  status = 301
+[[redirects]]
+  from = "/project/mutfak-tasarim-3/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/mutfak-tasarim-3/*"
+  to = "/en/projects/"
+  status = 301
+[[redirects]]
+  from = "/project/mutfak-tasarim-4/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/mutfak-tasarim-4/*"
+  to = "/en/projects/"
+  status = 301
+[[redirects]]
+  from = "/project/otel-cephe-tasarim/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/otel-cephe-tasarim/*"
+  to = "/en/projects/"
+  status = 301
+[[redirects]]
+  from = "/project/salon/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/salon/*"
+  to = "/en/projects/"
+  status = 301
+[[redirects]]
+  from = "/project/salon-tasarim-1/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/salon-tasarim-1/*"
+  to = "/en/projects/"
+  status = 301
+[[redirects]]
+  from = "/project/salon-tasarim-2/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/salon-tasarim-2/*"
+  to = "/en/projects/"
+  status = 301
+[[redirects]]
+  from = "/project/salon-tasarim-3/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/salon-tasarim-3/*"
+  to = "/en/projects/"
+  status = 301
+[[redirects]]
+  from = "/project/villa-tasarim/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/villa-tasarim/*"
+  to = "/en/projects/"
+  status = 301
+[[redirects]]
+  from = "/project/villa-tasarim-2/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/villa-tasarim-2/*"
+  to = "/en/projects/"
+  status = 301
+[[redirects]]
+  from = "/project/yazlik-villa-tasarim/*"
+  to = "/projeler/"
+  status = 301
+[[redirects]]
+  from = "/en/project/yazlik-villa-tasarim/*"
+  to = "/en/projects/"
+  status = 301
+
 # Trailing slash for folders
 [[redirects]]
   from = "/:path"
