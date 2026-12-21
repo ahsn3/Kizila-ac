@@ -1,0 +1,280 @@
+{
+  "brand": { "full": "Kızılağaç İnşaat", "name": "KIZILAĞAÇ", "word": "Kızılağaç", "sub": "İnşaat" },
+  "contact": {
+    "phone": "+90 538 271 51 79",
+    "phoneHref": "tel:+905382715179",
+    "whatsapp": "https://wa.me/905382715179",
+    "email": "info@kizilagacinsaat.com",
+    "instagram": "https://www.instagram.com/kizilagacinsaat/",
+    "siteUrl": "https://kizilagac.netlify.app"
+  },
+
+  "hero": [
+    "hero-background/hero-living.png",
+    "hero-background/hero-kitchen.png",
+    "hero-background/hero-architecture.png"
+  ],
+  "categories": {
+    "cephe": { "tr": "Cephe", "en": "Facade" },
+    "salon": { "tr": "Restoran Salonu", "en": "Dining Hall" },
+    "bar": { "tr": "Bar & Sahne", "en": "Bar & Stage" },
+    "wc": { "tr": "Islak Hacimler", "en": "Restrooms" },
+    "mescit": { "tr": "Mescit", "en": "Prayer Room" },
+    "plan": { "tr": "Plan & 3D", "en": "Plans & 3D" }
+  },
+  "projects": [
+    {
+      "slug": "armada-restaurant",
+      "cat": "restoran",
+      "featured": true,
+      "dir": "content/photos/armada",
+      "cover": "content/photos/armada/03-salon.jpg",
+      "photos": ["01-cephe","02-cephe","03-salon","04-salon","05-salon","06-salon","07-salon","08-salon","09-salon","10-salon","11-salon","12-salon","13-salon","14-salon","15-salon","16-salon","17-salon","18-salon","19-bar","20-bar","21-bar","22-bar","23-wc","24-wc","25-wc","26-wc","27-wc","28-mescit","29-plan","30-plan","31-plan","32-plan"],
+      "tr": {
+        "title": "Armada Restaurant",
+        "type": "Restoran",
+        "scope": "Restoran iç mimarisi, cephe tasarımı ve 3D görselleştirme",
+        "story": "Işınsal ahşap tavanı, siyah mermer sahnesi, oniks paneller, kemerli nişler ve koyu yeşil seramik ıslak hacimleriyle Armada; sıcak, prestijli ve akılda kalan bir steakhouse deneyimi için tasarlandı. Cepheden salona, bardan mescide kadar her mekân aynı malzeme diliyle bütünleşiyor."
+      },
+      "en": {
+        "title": "Armada Restaurant",
+        "type": "Restaurant",
+        "scope": "Restaurant interior architecture, facade design and 3D visualisation",
+        "story": "With its radial timber ceiling, black marble stage, onyx panels, arched niches and deep-green tiled restrooms, Armada was designed as a warm, prestigious and memorable steakhouse experience. From the facade to the dining hall, the bar and the prayer room, every space shares one material language."
+      }
+    }
+  ],
+
+  "services": [
+    {
+      "key": "kesif", "img": "services-photos/free-discovery.png",
+      "slug": { "tr": "ucretsiz-kesif", "en": "free-exploration" },
+      "tr": {
+        "title": "Ücretsiz Keşif",
+        "short": "Projeye başlamadan önce mekânı yerinde inceliyor, ihtiyaçları ve bütçeyi netleştiriyoruz.",
+        "intro": "Ücretsiz keşif hizmetimiz, projeye başlamadan önce mekânın mevcut durumunun doğru şekilde analiz edilmesini ve ihtiyaçların net olarak belirlenmesini amaçlar. Bu aşama, tasarım ve uygulama sürecinin sağlıklı ilerlemesi için en önemli adımlardan biridir.",
+        "list": ["Mekânda yerinde ölçüm ve mevcut durum analizi", "Kullanıcı beklentileri doğrultusunda ihtiyaçların netleştirilmesi", "Yaklaşık bütçe aralığının belirlenmesi ve malzeme alternatiflerinin değerlendirilmesi", "Tasarım ve uygulama aşamalarını kapsayan süreç ve zaman planı"],
+        "outro": "Ücretsiz keşif sayesinde, proje başlamadan önce tüm detaylar şeffaf ve anlaşılır şekilde ortaya konur. Amacımız, projeye doğru bir başlangıç yapmanızı sağlayarak zaman ve maliyet açısından sürprizlerin önüne geçmektir."
+      },
+      "en": {
+        "title": "Free Site Survey",
+        "short": "Before anything starts, we inspect your space on site and pin down needs, scope and budget.",
+        "intro": "Our free site survey makes sure the current condition of your space is analysed correctly and your needs are clearly defined before the project begins. It is one of the most important steps for a smooth design and build process.",
+        "list": ["On-site measurement and condition analysis", "Clarifying needs in line with your expectations", "An approximate budget range and material alternatives", "A process and time plan covering design and construction"],
+        "outro": "With a free survey, every detail is laid out transparently before work starts. Our aim is to give your project the right start and prevent surprises in time and cost."
+      }
+    },
+    {
+      "key": "cephe", "img": "services-photos/facade-exterior-design.png",
+      "slug": { "tr": "cephe-dis-mekan-tasarimi", "en": "facade-exterior-design" },
+      "tr": {
+        "title": "Cephe & Dış Mekân Tasarımı",
+        "short": "Yapının kimliğini yansıtan, çevresiyle uyumlu ve uzun ömürlü cephe ve dış mekân çözümleri.",
+        "intro": "Cephe ve dış mekân tasarımı hizmetlerimiz, yapıların dış görünümünü estetik, işlevsel ve çevresel faktörleri gözeterek bütüncül bir yaklaşımla ele alır. Yapının kimliğini yansıtan, bulunduğu çevreyle uyumlu ve uzun ömürlü çözümler üretmeyi hedefleriz.",
+        "list": ["Yapının karakterine uygun cephe tasarımı ve malzeme seçimi (kompozit, taş, ahşap vb.)", "Kullanım senaryolarına göre dış mekân planlaması", "Peyzaj yerleşimi ve çevre düzeni konsepti", "Dış aydınlatma tasarımı (yol, cephe ve vurgu ışıkları)"],
+        "outro": "Cephe ve dış mekân tasarımı hizmetlerimiz sayesinde projeleriniz; ilk bakışta etkileyici, çevresiyle uyumlu ve uzun vadede değer kazanan alanlara dönüşür."
+      },
+      "en": {
+        "title": "Facade & Exterior Design",
+        "short": "Durable facade and exterior solutions that express the building's identity and fit their surroundings.",
+        "intro": "Our facade and exterior design services treat a building's outer appearance holistically, balancing aesthetics, function and environment. We aim for long-lasting solutions that reflect the building's identity and suit its context.",
+        "list": ["Facade design and material selection to match the building's character (composite, stone, wood, etc.)", "Outdoor planning based on how the space will be used", "Landscape layout and site concept", "Exterior lighting design (path, facade and accent lighting)"],
+        "outro": "Your project becomes striking at first sight, in harmony with its surroundings and more valuable over time."
+      }
+    },
+    {
+      "key": "mimarlik", "img": "services-photos/architecture-services.png",
+      "slug": { "tr": "mimarlik-hizmetleri", "en": "architecture-services" },
+      "tr": {
+        "title": "Mimarlık Hizmetleri",
+        "short": "Konut, ofis ve ticari yapılar için estetik, işlevsel ve teknik açıdan doğru mimari projeler.",
+        "intro": "Mimarlık hizmetlerimiz, projelerin estetik, işlevsel ve teknik gerekliliklere uygun şekilde tasarlanmasını ve hayata geçirilmesini kapsar. Konut, ofis, kafe, mağaza ve ticari yapılar için her projeyi bütüncül ve profesyonel bir yaklaşımla ele alırız.",
+        "list": ["Mimari proje tasarımı (konut, ofis, kafe, mağaza ve ticari yapılar)", "Ruhsat ve uygulama projelerinin hazırlanması", "Mekânın bitmiş halini yansıtan 3D görselleştirme", "İhtiyaçlara ve ölçülere uygun alan planlaması"],
+        "outro": "Projeleriniz; teknik açıdan doğru, görsel olarak güçlü ve sürdürülebilir mekânlara dönüşür. Hedefimiz, uzun vadede değer üreten, çağdaş ve kullanıcı odaklı yaşam alanları tasarlamaktır."
+      },
+      "en": {
+        "title": "Architecture Services",
+        "short": "Architectural projects for homes, offices and commercial buildings — aesthetic, functional and technically sound.",
+        "intro": "Our architecture services cover designing and delivering projects that meet aesthetic, functional and technical requirements. Every residential, office, café, retail and commercial project is approached holistically and professionally.",
+        "list": ["Architectural design (residential, office, café, retail and commercial)", "Permit and construction drawings", "3D visualisation of the finished space", "Space planning and layouts tailored to your needs"],
+        "outro": "Your project becomes technically correct, visually strong and sustainable. Our goal is contemporary, people-centred spaces that create value for years."
+      }
+    },
+    {
+      "key": "ic", "img": "services-photos/interior-architecture-decoration.png",
+      "slug": { "tr": "ic-mimarlik-dekorasyon", "en": "interior-architecture-decoration" },
+      "tr": {
+        "title": "İç Mimarlık & Dekorasyon",
+        "short": "Yaşam kalitesini artıran, kişisel zevki yansıtan ve zamansız iç mekânlar.",
+        "intro": "İç mimarlık ve dekorasyon hizmetlerimiz, mekânların estetik, işlevsel ve kullanıcı ihtiyaçlarına uygun şekilde tasarlanmasını hedefler. Konut ve ticari alanlarda yaşam kalitesini artıran, mekânsal verimliliği ön planda tutan çözümler sunarız.",
+        "list": ["Salon, mutfak, banyo ve ofis için iç mekân tasarımı", "Konsepte uygun malzeme seçimi (zemin, duvar, seramik, parke vb.)", "Renk ve konsept belirleme", "Atmosferi destekleyen aydınlatma tasarımı", "İhtiyaca özel mobilya ve özel imalat tasarımları"],
+        "outro": "Mekânlarınız; kişisel zevklerinizi yansıtan, konforlu ve zamansız tasarımlara dönüşür. Amacımız, uzun yıllar keyifle kullanılacak yaşam ve çalışma alanları oluşturmaktır."
+      },
+      "en": {
+        "title": "Interior Architecture & Decoration",
+        "short": "Timeless interiors that raise your quality of life and reflect your personal taste.",
+        "intro": "Our interior architecture and decoration services design spaces that are beautiful, functional and right for the people who use them. In homes and commercial spaces we deliver solutions that raise quality of life and make the most of every square metre.",
+        "list": ["Interior design for living rooms, kitchens, bathrooms and offices", "Material selection to match the concept (flooring, walls, tiles, parquet, etc.)", "Colour and concept direction", "Lighting design that shapes the atmosphere", "Bespoke furniture and custom joinery"],
+        "outro": "Your spaces become comfortable, timeless and truly yours — places you will enjoy for many years."
+      }
+    },
+    {
+      "key": "uygulama", "img": "services-photos/application-renovation.png",
+      "slug": { "tr": "uygulama-tadilat", "en": "application-renovation" },
+      "tr": {
+        "title": "Uygulama & Tadilat",
+        "short": "Tasarımdan anahtar teslime; planlı, kontrollü ve eksiksiz uygulama.",
+        "intro": "Uygulama ve tadilat hizmetlerimiz, projelerin tasarım aşamasından uygulamaya kadar planlı, kontrollü ve eksiksiz şekilde hayata geçirilmesini kapsar. Konut ve ticari alanlarda anahtar teslim çözümler sunarız.",
+        "list": ["Konut ve ticari alanlar için anahtar teslim tadilat", "Elektrik ve su tesisatı düzenlemeleri", "Alçı, boya ve asma tavan uygulamaları", "Mutfak ve banyo yenileme", "Projeye özel dolap, kapı ve tezgâh montajı", "Şantiye ve usta organizasyonu"],
+        "outro": "Tüm uygulama süreci, proje detayları ve iş programı doğrultusunda titizlikle planlanır ve denetlenir. Amacımız, süreci sizin için zahmetsiz ve güvenilir bir deneyime dönüştürmektir."
+      },
+      "en": {
+        "title": "Construction & Renovation",
+        "short": "From design to turnkey handover — planned, controlled and complete.",
+        "intro": "Our construction and renovation services take projects from design to completion in a planned, controlled and thorough way. We deliver turnkey solutions for homes and commercial spaces.",
+        "list": ["Turnkey renovation for residential and commercial spaces", "Electrical and plumbing work", "Plaster, paint and suspended ceilings", "Kitchen and bathroom renovation", "Custom cabinets, doors and countertops", "Site and crew management"],
+        "outro": "Every step is carefully planned and supervised against the project details and schedule. We make the process effortless and reliable for you."
+      }
+    },
+    {
+      "key": "yonetim", "img": "services-photos/project-management-consulting.png",
+      "slug": { "tr": "proje-yonetimi-danismanlik", "en": "project-management-consultancy" },
+      "tr": {
+        "title": "Proje Yönetimi & Danışmanlık",
+        "short": "Zaman, bütçe ve kalite dengesini koruyan profesyonel proje yönetimi.",
+        "intro": "Proje yönetimi ve danışmanlık hizmetlerimiz, planlama, tasarım ve uygulama süreçlerinin bütüncül bir yaklaşımla yönetilmesini kapsar. Sürecin başından sonuna kadar zaman, bütçe ve kalite dengesi gözetilerek profesyonel rehberlik sağlanır.",
+        "list": ["Konut, ofis, kafe, mağaza ve ticari yapılar için mimari proje çizimi", "Mevzuata uygun ruhsat ve uygulama projeleri", "Nihai hâli gösteren 3D görselleştirme", "Alan planlaması ve yerleşim çözümleri"],
+        "outro": "Disiplinler arası iletişim sağlanarak olası sorunlar önceden öngörülür. Projeleriniz daha planlı, sürdürülebilir ve sorunsuz ilerler."
+      },
+      "en": {
+        "title": "Project Management & Consultancy",
+        "short": "Professional project management that protects your time, budget and quality.",
+        "intro": "Our project management and consultancy services manage planning, design and construction as one coordinated process. From start to finish we provide professional guidance that balances time, budget and quality.",
+        "list": ["Architectural drawings for residential, office, café, retail and commercial buildings", "Permit and construction drawings that meet regulations", "3D visualisation of the final result", "Space planning and layout solutions"],
+        "outro": "By keeping every discipline in sync, problems are anticipated early — so your project runs more smoothly and predictably."
+      }
+    }
+  ],
+
+
+  "about": {
+    "img1": "wp-content/uploads/2026/01/mutfak-4-1536x1032-1.jpg",
+    "img2": "wp-content/uploads/2026/01/IMG_4185-1536x1032-1.jpg",
+    "tr": {
+      "title": "Güvenle yükselen değer, kaliteli yaşamın anahtarı",
+      "p": [
+        "Kızılağaç İnşaat, uzun yıllara dayanan deneyimi ve güçlü teknik altyapısıyla İstanbul başta olmak üzere birçok bölgede güvenilir ve nitelikli projelere imza atmaktadır. Bilgi birikimimiz, mühendislik gücümüz ve müşteri memnuniyetine verdiğimiz önem sayesinde sektörde sağlam bir yer edindik.",
+        "Bizim için inşaat yalnızca yapı üretmek değil; insanların huzurla yaşayabileceği, kendini güvende hissedebileceği kalıcı mekânlar oluşturmaktır. Projelerimizin her aşamasında titizlikle çalışıyor, en küçük detaydan en büyük yapısal unsura kadar kusursuzluk hedefiyle ilerliyoruz.",
+        "Alanında uzman kadromuzla modern teknolojileri, kaliteli malzemeleri ve çağdaş tasarım anlayışını bir araya getiriyoruz. Böylece estetik açıdan güçlü, aynı zamanda uzun ömürlü ve dayanıklı yapılar ortaya koyuyoruz."
+      ],
+      "title2": "Geleceğe değer katan yapılar",
+      "p2": [
+        "Yalnızca bugünün ihtiyaçlarına değil, geleceğin beklentilerine de odaklanıyoruz. Sürdürülebilirlik, çevreye duyarlılık ve enerji verimliliği ilkelerini çalışmalarımızın merkezine alıyoruz.",
+        "Planlama aşamasından teslime kadar tüm süreçleri şeffaf, disiplinli ve profesyonel bir şekilde yönetiyoruz. Müşterilerimizle kurduğumuz güvene dayalı ilişkiyi en büyük değerimiz olarak görüyoruz."
+      ],
+      "values": [["Güven", "Şeffaf süreç, net iletişim ve verilen sözün arkasında durmak."], ["Kalite", "Kaliteli malzeme, titiz işçilik ve uzun ömürlü çözümler."], ["Sürdürülebilirlik", "Çevreye duyarlı, enerji verimli ve geleceğe değer katan yapılar."], ["Teknoloji", "3D tasarım ve dijital proje yönetimiyle sahaya çıkmadan çözülen sorunlar."]]
+    },
+    "en": {
+      "title": "Value built on trust — the key to quality living",
+      "p": [
+        "Kızılağaç İnşaat has delivered reliable, high-quality projects across many regions, led by Istanbul, backed by years of experience and a strong technical foundation. Our know-how, engineering strength and focus on client satisfaction have earned us a solid place in the industry.",
+        "For us, construction is not just about producing buildings; it is about creating lasting places where people can live peacefully and feel safe. We work meticulously at every stage, aiming for perfection from the smallest detail to the largest structural element.",
+        "Our expert team brings together modern technology, quality materials and contemporary design — producing buildings that are both striking and built to last."
+      ],
+      "title2": "Buildings that add value to the future",
+      "p2": [
+        "We focus not only on today's needs but on tomorrow's expectations, putting sustainability, environmental care and energy efficiency at the centre of our work.",
+        "From planning to handover we run every process transparently, with discipline and professionalism. The trust we build with our clients is our greatest asset."
+      ],
+      "values": [["Trust", "A transparent process, clear communication and keeping our word."], ["Quality", "Quality materials, meticulous workmanship and long-lasting solutions."], ["Sustainability", "Energy-efficient, environmentally conscious buildings that add value."], ["Technology", "3D design and digital project management that solve problems before they reach site."]]
+    }
+  },
+
+  "articles": [
+    "2025te-mimari-tasarim-mekan-kurgusu-malzeme-dili-ve-cagdas-mimarligin-yeni-yonelimleri",
+    "iso-19650-ile-insaat-sektorunde-dijital-standartlar-donemi",
+    "2025te-dunya-insaat-sektorunde-dijitallesme-ulkeler-ne-yapiyor-gelecek-nereye-gidiyor",
+    "2025-bim-zorunlulugu-ve-dijital-proje-yonetiminde-yeni-donem"
+  ],
+  "articleImages": {
+    "2025te-mimari-tasarim-mekan-kurgusu-malzeme-dili-ve-cagdas-mimarligin-yeni-yonelimleri": "wp-content/uploads/2025/12/2025te-mimari-tasarim.png",
+    "iso-19650-ile-insaat-sektorunde-dijital-standartlar-donemi": "wp-content/uploads/2025/12/iso-19650.png",
+    "2025te-dunya-insaat-sektorunde-dijitallesme-ulkeler-ne-yapiyor-gelecek-nereye-gidiyor": "wp-content/uploads/2025/12/2025-bim-zorunluluklari-1.png",
+    "2025-bim-zorunlulugu-ve-dijital-proje-yonetiminde-yeni-donem": "wp-content/uploads/2025/12/2025-bim-zorunluluklari.png"
+  },
+
+  "ui": {
+    "tr": {
+      "lang": "tr", "locale": "tr_TR", "otherLang": "EN",
+      "nav": { "home": "Ana Sayfa", "projects": "Projeler", "services": "Hizmetler", "about": "Hakkımızda", "insights": "Bilgi Köşesi", "contact": "İletişim" },
+      "paths": { "home": "/", "projects": "/kizila-ac/projeler/", "project": "/kizila-ac/project/", "services": "/kizila-ac/hizmetler/", "service": "/kizila-ac/service/", "about": "/kizila-ac/hakkimizda/", "insights": "/kizila-ac/bilgi-kosesi/", "article": "/", "contact": "/kizila-ac/iletisim/" },
+      "brandSub": "İnşaat · Mimarlık · İç Mimarlık",
+      "heroEyebrow": "Mimarlık · İç Mimarlık · Uygulama",
+      "heroTitle": ["Hayallerinizi", "İnşa Ediyoruz."],
+      "heroText": "Konut ve ticari alanlarda modern mimari, kaliteli uygulama ve anahtar teslim çözümler sunuyoruz. Her projede güveni ve müşteri memnuniyetini ön planda tutuyoruz.",
+      "ctaProjects": "Projeleri Keşfet", "ctaContact": "Ücretsiz Keşif Talep Et",
+      "scroll": "Kaydır",
+      "manifesto": "Bizim için inşaat yalnızca yapı üretmek değil; insanların huzurla yaşayabileceği, kendini güvende hissedebileceği kalıcı mekânlar oluşturmaktır.",
+      "manifestoLabel": "Yaklaşımımız",
+      "stats": [["14", "", "Tamamlanan proje"], ["530", ".000+ m²", "Projelendirilen alan"], ["7", "", "Şehir"], ["2", "", "Ülke"]],
+      "workLabel": "Seçili İşler", "workTitle": "Mekânlar, detaylar, hikâyeler.", "allProjects": "Tüm projeler",
+      "servicesLabel": "Hizmetler", "servicesTitle": "Fikirden anahtar teslime, tek ekip.", "discover": "Keşfet",
+      "processLabel": "Süreç", "processTitle": "Nasıl çalışıyoruz",
+      "process": [["Keşif & Analiz", "Mekânı yerinde inceliyor, ihtiyaçları, bütçeyi ve zaman planını netleştiriyoruz."], ["Tasarım & 3D", "Konsepti 3D görsellerle somutlaştırıyor, tüm detayları sahaya çıkmadan netleştiriyoruz."], ["Uygulama", "Usta ekiplerimizle şantiyeyi planlı, kontrollü ve şeffaf şekilde yönetiyoruz."], ["Anahtar Teslim", "Son detayına kadar kontrol edilmiş, yaşamaya hazır mekânı teslim ediyoruz."]],
+      "insightsLabel": "Bilgi Köşesi", "insightsTitle": "Sektörden notlar", "readMore": "Devamını oku", "allArticles": "Tüm yazılar",
+      "ctaTitle": "Hayalinizdeki mekânı birlikte inşa edelim.", "ctaText": "Projenizi anlatın; ücretsiz keşfe gelelim ve sonraki adımları birlikte planlayalım.", "ctaButton": "Bize Ulaşın", "ctaCall": "Hemen Arayın",
+      "footerText": "Uzun yıllara dayanan tecrübemizle İstanbul'un dört bir yanında güvenilir ve kaliteli inşaat hizmetleri sunuyoruz.",
+      "footerPages": "Sayfalar", "footerServices": "Hizmetler", "footerContact": "İletişim", "rights": "Tüm hakları saklıdır.",
+      "address": "İstanbul, Türkiye", "phoneLabel": "Telefon", "emailLabel": "E-posta", "addressLabel": "Adres",
+      "projectsTitle": "Projeler", "projectsIntro": "Konut, ticari ve kamu yapılarında; tasarımdan anahtar teslime kadar imza attığımız işlerden bir seçki.", "all": "Tümü",
+      "client": "İş Sahibi", "contractor": "Ana İşveren", "location": "Konum", "area": "Brüt İnşaat Alanı", "year": "Tarih", "status": "Durum", "completed": "Tamamlandı", "scope": "Kapsam",
+      "gallery": "Galeri", "photos": "görsel", "spaces": "mekân", "projectType": "Proje Türü", "spacesLabel": "Mekânlar", "byCategory": "Mekânlara göre", "featured": "Öne çıkan proje", "viewProject": "Projeyi incele", "spacesTitle": "Her mekân, tek bir malzeme dili.", "nextProject": "Sonraki proje", "backProjects": "Tüm projeler",
+      "servicesIntro": "Ücretsiz keşiften proje yönetimine kadar, mekânınızın her aşamasında yanınızdayız.",
+      "whatWeOffer": "Neler sunuyoruz", "otherServices": "Diğer hizmetler",
+      "aboutLabel": "Hakkımızda", "valuesTitle": "Değerlerimiz",
+      "insightsIntro": "Mimarlık, tasarım ve inşaat dünyasından güncel yazılar.",
+      "contactTitle": "Projenizi konuşalım.", "contactIntro": "Bizi arayın ya da WhatsApp'tan yazın; en kısa sürede size dönüş yapalım.",
+      "form": { "name": "Adınız", "email": "E-posta", "phone": "Telefon", "subject": "Konu", "message": "Mesajınız", "send": "Gönder", "sent": "Teşekkürler! Mesajınız alındı." },
+      "whatsapp": "WhatsApp'tan yazın",
+      "notFound": "Aradığınız sayfa bulunamadı.", "backHome": "Ana sayfaya dön",
+      "months": ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],
+      "metaDesc": "Kızılağaç İnşaat — İstanbul merkezli mimarlık, iç mimarlık, proje yönetimi ve anahtar teslim uygulama hizmetleri."
+    },
+    "en": {
+      "lang": "en", "locale": "en_US", "otherLang": "TR",
+      "nav": { "home": "Home", "projects": "Projects", "services": "Services", "about": "About", "insights": "Insights", "contact": "Contact" },
+      "paths": { "home": "/kizila-ac/en/", "projects": "/kizila-ac/en/projects/", "project": "/kizila-ac/en/project/", "services": "/kizila-ac/en/hizmetler/", "service": "/kizila-ac/en/service/", "about": "/kizila-ac/en/about-us/", "insights": "/kizila-ac/en/bilgi-kosesi/", "article": "/kizila-ac/en/", "contact": "/kizila-ac/en/contact/" },
+      "brandSub": "Construction · Architecture · Interiors",
+      "heroEyebrow": "Architecture · Interiors · Construction",
+      "heroTitle": ["We Build", "Your Dreams."],
+      "heroText": "Modern architecture, quality workmanship and turnkey solutions for residential and commercial spaces — with trust and client satisfaction at the heart of every project.",
+      "ctaProjects": "Explore Projects", "ctaContact": "Book a Free Survey",
+      "scroll": "Scroll",
+      "manifesto": "For us, construction is not just about producing buildings; it is about creating lasting places where people can live peacefully and feel safe.",
+      "manifestoLabel": "Our approach",
+      "stats": [["14", "", "Completed projects"], ["530", ",000+ m²", "Area delivered"], ["7", "", "Cities"], ["2", "", "Countries"]],
+      "workLabel": "Selected Work", "workTitle": "Spaces, details, stories.", "allProjects": "All projects",
+      "servicesLabel": "Services", "servicesTitle": "From idea to turnkey, one team.", "discover": "Discover",
+      "processLabel": "Process", "processTitle": "How we work",
+      "process": [["Survey & Analysis", "We inspect your space on site and clarify needs, budget and timeline."], ["Design & 3D", "We bring the concept to life in 3D and settle every detail before work starts on site."], ["Construction", "Our crews run the site in a planned, controlled and transparent way."], ["Turnkey Handover", "We hand over a space checked down to the last detail, ready to live in."]],
+      "insightsLabel": "Insights", "insightsTitle": "Notes from the industry", "readMore": "Read more", "allArticles": "All articles",
+      "ctaTitle": "Let's build your dream space together.", "ctaText": "Tell us about your project — we'll come for a free survey and plan the next steps together.", "ctaButton": "Get in Touch", "ctaCall": "Call Us",
+      "footerText": "Reliable, high-quality construction services across Istanbul, backed by years of experience.",
+      "footerPages": "Pages", "footerServices": "Services", "footerContact": "Contact", "rights": "All rights reserved.",
+      "address": "Istanbul, Türkiye", "phoneLabel": "Phone", "emailLabel": "Email", "addressLabel": "Address",
+      "projectsTitle": "Projects", "projectsIntro": "A selection of residential, commercial and public projects — from design to turnkey delivery.", "all": "All",
+      "client": "Client", "contractor": "Main Contractor", "location": "Location", "area": "Gross Area", "year": "Year", "status": "Status", "completed": "Completed", "scope": "Scope",
+      "gallery": "Gallery", "photos": "photos", "spaces": "spaces", "projectType": "Project Type", "spacesLabel": "Spaces", "byCategory": "By space", "featured": "Featured project", "viewProject": "View project", "spacesTitle": "Every space, one material language.", "nextProject": "Next project", "backProjects": "All projects",
+      "servicesIntro": "From the free survey to project management, we're with you at every stage.",
+      "whatWeOffer": "What we offer", "otherServices": "Other services",
+      "aboutLabel": "About us", "valuesTitle": "Our values",
+      "insightsIntro": "Articles on architecture, design and construction.",
+      "contactTitle": "Let's talk about your project.", "contactIntro": "Call us or message us on WhatsApp — we'll get back to you shortly.",
+      "form": { "name": "Your name", "email": "Email", "phone": "Phone", "subject": "Subject", "message": "Your message", "send": "Send", "sent": "Thank you! Your message has been received." },
+      "whatsapp": "Message on WhatsApp",
+      "notFound": "The page you're looking for can't be found.", "backHome": "Back to home",
+      "months": ["January","February","March","April","May","June","July","August","September","October","November","December"],
+      "metaDesc": "Kızılağaç İnşaat — Istanbul-based architecture, interior design, project management and turnkey construction."
+    }
+  }
+}
