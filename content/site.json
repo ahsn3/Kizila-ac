@@ -207,7 +207,7 @@
     "tr": {
       "lang": "tr", "locale": "tr_TR", "otherLang": "EN",
       "nav": { "home": "Ana Sayfa", "projects": "Projeler", "services": "Hizmetler", "about": "Hakkımızda", "insights": "Bilgi Köşesi", "contact": "İletişim" },
-      "paths": { "home": "/", "projects": "/kizila-ac/projeler/", "project": "/kizila-ac/project/", "services": "/kizila-ac/hizmetler/", "service": "/kizila-ac/service/", "about": "/kizila-ac/hakkimizda/", "insights": "/kizila-ac/bilgi-kosesi/", "article": "/", "contact": "/kizila-ac/iletisim/" },
+      "paths": { "home": "/", "projects": "/Kizila-ac/projeler/", "project": "/Kizila-ac/project/", "services": "/Kizila-ac/hizmetler/", "service": "/Kizila-ac/service/", "about": "/Kizila-ac/hakkimizda/", "insights": "/Kizila-ac/bilgi-kosesi/", "article": "/", "contact": "/Kizila-ac/iletisim/" },
       "brandSub": "İnşaat · Mimarlık · İç Mimarlık",
       "heroEyebrow": "Mimarlık · İç Mimarlık · Uygulama",
       "heroTitle": ["Hayallerinizi", "İnşa Ediyoruz."],
@@ -243,7 +243,7 @@
     "en": {
       "lang": "en", "locale": "en_US", "otherLang": "TR",
       "nav": { "home": "Home", "projects": "Projects", "services": "Services", "about": "About", "insights": "Insights", "contact": "Contact" },
-      "paths": { "home": "/kizila-ac/en/", "projects": "/kizila-ac/en/projects/", "project": "/kizila-ac/en/project/", "services": "/kizila-ac/en/hizmetler/", "service": "/kizila-ac/en/service/", "about": "/kizila-ac/en/about-us/", "insights": "/kizila-ac/en/bilgi-kosesi/", "article": "/kizila-ac/en/", "contact": "/kizila-ac/en/contact/" },
+      "paths": { "home": "/Kizila-ac/en/", "projects": "/Kizila-ac/en/projects/", "project": "/Kizila-ac/en/project/", "services": "/Kizila-ac/en/hizmetler/", "service": "/Kizila-ac/en/service/", "about": "/Kizila-ac/en/about-us/", "insights": "/Kizila-ac/en/bilgi-kosesi/", "article": "/Kizila-ac/en/", "contact": "/Kizila-ac/en/contact/" },
       "brandSub": "Construction · Architecture · Interiors",
       "heroEyebrow": "Architecture · Interiors · Construction",
       "heroTitle": ["We Build", "Your Dreams."],
