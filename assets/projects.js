@@ -14,7 +14,7 @@
     albums.forEach(function (a, i) {
       if (reduce || !a.animate) return;
       var d = i * 80;
-      a.animate([{ opacity: 0, transform: 'translate3d(0,70px,0) rotateX(14deg) scale(.94)' }, { opacity: 1, transform: 'none' }],
+      a.animate([{ opacity: 0, transform: 'translate3d(0,60px,0) scale(.96)' }, { opacity: 1, transform: 'none' }],
         { duration: 1000, delay: d, easing: EASE, fill: 'backwards' });
       [['.album__card--2', 'translate(10px,-10px) rotate(2.2deg)'], ['.album__card--3', 'translate(-10px,-16px) rotate(-3deg)']].forEach(function (p, k) {
         a.querySelector(p[0]).animate([{ transform: 'none' }, { transform: p[1] }], { duration: 800, delay: d + 450 + k * 70, easing: EASE, fill: 'backwards' });
@@ -26,21 +26,6 @@
       if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); enter(); }
     }, { threshold: 0.1 });
     io.observe(root);
-  }
-
-  /* pointer tilt, batched to one write per frame */
-  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    albums.forEach(function (a) {
-      var deck = a.querySelector('.album__deck'), raf = 0, x = 0, y = 0;
-      a.addEventListener('pointermove', function (e) {
-        var r = a.getBoundingClientRect(); x = (e.clientX - r.left) / r.width - .5; y = (e.clientY - r.top) / r.height - .5;
-        if (!raf) raf = requestAnimationFrame(function () {
-          raf = 0; deck.style.transition = 'transform .2s ease-out';
-          deck.style.transform = 'rotateY(' + (x * 9).toFixed(2) + 'deg) rotateX(' + (-y * 7).toFixed(2) + 'deg)';
-        });
-      });
-      a.addEventListener('pointerleave', function () { deck.style.transition = 'transform .7s ' + EASE; deck.style.transform = ''; });
-    });
   }
 
   /* tiles fade up as they scroll into view inside the panel */
